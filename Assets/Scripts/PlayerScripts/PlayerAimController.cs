@@ -11,6 +11,9 @@ public class PlayerAimController : MonoBehaviour
     public CinemachineCamera thirdPersonCamera;
     public CinemachineCamera firstPersonCamera;
 
+    [Header("Map")]
+    public GameObject mapUI;
+
     [Header("Aim UI")]
     public Image aimImage;
 
@@ -49,10 +52,12 @@ public class PlayerAimController : MonoBehaviour
         {
             aimImage.sprite = selectImageSprite;
             aimImage.gameObject.SetActive(true);
+            mapUI.SetActive(false);
         }else
         {
             aimImage.sprite = AimImageSprite;
             aimImage.gameObject.SetActive(isAiming);
+            mapUI.SetActive(true);
         }
     }
 
