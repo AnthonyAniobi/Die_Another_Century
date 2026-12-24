@@ -5,9 +5,9 @@ public class DoorManager : MonoBehaviour
     public Animator doorAnimator;
     public bool keepDoorOpen = false;
     
-    void Start()
+    public void Initialize(bool keepDoorOpen)
     {
-        doorAnimator ??= GetComponent<Animator>();
+        this.keepDoorOpen = keepDoorOpen;
     }
 
     void OnTriggerEnter(Collider other)
