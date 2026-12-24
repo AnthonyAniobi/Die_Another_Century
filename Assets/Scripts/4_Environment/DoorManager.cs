@@ -3,6 +3,7 @@ using UnityEngine;
 public class DoorManager : MonoBehaviour
 {
     public Animator doorAnimator;
+    public bool keepDoorOpen = false;
     
     void Start()
     {
@@ -22,7 +23,10 @@ public class DoorManager : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            doorAnimator.SetTrigger("CloseDoor");
+            if (!keepDoorOpen)
+            {
+                doorAnimator.SetTrigger("CloseDoor");
+            }
         }
     }
 }
