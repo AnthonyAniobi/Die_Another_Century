@@ -13,6 +13,8 @@ public class PlayerAimController : MonoBehaviour
 
     [Header("Map")]
     public GameObject mapUI;
+    public GameObject mapArrow;
+    public GameObject mapCircle;
 
     [Header("Aim UI")]
     public Image aimImage;
@@ -25,11 +27,15 @@ public class PlayerAimController : MonoBehaviour
     private bool isAiming = false;
     private bool isInSafeHouse = false;
 
-    
+    // when in mission and following a target use map arrow, otherwise use map circle
+    private bool isFollowingTarget = false;
 
     void Start()
     {
         SetCameraPriorities();
+        mapArrow.SetActive(isFollowingTarget);
+        mapCircle.SetActive(!isFollowingTarget);
+
         // Ensure the aim image is initially inactive
         if (aimImage != null)
         {
@@ -65,6 +71,13 @@ public class PlayerAimController : MonoBehaviour
     {
         this.isAiming = isAiming;
         aimImage.gameObject.SetActive(isAiming);
+    }
+
+    public void SetFollowingTarget(bool isFollowing)
+    {
+        isFollowingTarget = isFollowing;
+        mapArrow.SetActive(isFollowingTarget);
+        mapCircle.SetActive(!isFollowingTarget);
     }
 
     void ToggleCamera()
