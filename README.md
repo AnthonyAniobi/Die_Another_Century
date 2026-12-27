@@ -31,3 +31,10 @@ The latest playable version is available on itch.io:
 	<a href="https://codingsection.itch.io/die-another-century"><strong>Play Die Another Century</strong></a>
 </p>
 
+
+## Assets used
+crocodile https://skfb.ly/pOA7u
+wolf https://skfb.ly/pOAsE
+cow https://skfb.ly/pOAsQ
+chicken https://skfb.ly/pOAsA
+

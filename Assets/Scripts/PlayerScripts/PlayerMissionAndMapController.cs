@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class PlayerMissionAndMapController : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class PlayerMissionAndMapController : MonoBehaviour
     public Transform playerTransform;
 
     [Header("Mission Settings")]
+    public TextMeshProUGUI missionText;
     public GameObject missionArrow;
     public GameObject indicatorDot;
 
@@ -44,6 +46,7 @@ public class PlayerMissionAndMapController : MonoBehaviour
     {
         isInMission = inMission;
         missionArrow.SetActive(inMission);
+        missionText.gameObject.SetActive(inMission);
         indicatorDot.SetActive(!inMission);
     }
 }
