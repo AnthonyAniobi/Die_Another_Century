@@ -8018,7 +8018,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008700691}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8026,7 +8026,7 @@ Transform:
   - {fileID: 5123109294481939806}
   - {fileID: 832545156}
   - {fileID: 89521684}
-  m_Father: {fileID: 6544357969560538390}
+  m_Father: {fileID: 8135696124496357646}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1009209935
 PrefabInstance:
@@ -20646,6 +20646,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8135696124496357646}
+  - component: {fileID: 8135696124496357647}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -21488,9 +21489,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimController
   thirdPersonCamera: {fileID: 5618077957783406370}
   firstPersonCamera: {fileID: 8926791614012452435}
-  mapUI: {fileID: 334328702}
-  mapArrow: {fileID: 7119847645591915778}
-  mapCircle: {fileID: 832545155}
   aimImage: {fileID: 3025887819001162107}
   AimImageSprite: {fileID: 21300000, guid: 070c0d82612764c99b74ab9e346787e9, type: 3}
   selectImageSprite: {fileID: 21300000, guid: 84487d73ca4b791498332d8f6858417f, type: 3}
@@ -28060,7 +28058,6 @@ Transform:
   - {fileID: 3864033363711248000}
   - {fileID: 4995087051694663848}
   - {fileID: 2629548752880175855}
-  - {fileID: 1008700692}
   m_Father: {fileID: 8135696124496357646}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &6564628068367203543
@@ -31735,11 +31732,28 @@ Transform:
   m_Children:
   - {fileID: 5368715338853815567}
   - {fileID: 4547957434765218182}
+  - {fileID: 1008700692}
   - {fileID: 6544357969560538390}
   - {fileID: 7505399149300153012}
   - {fileID: 9022755496327860121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8135696124496357647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2121446433411696665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e718c8d515fcf4027a76f202ee9842f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMissionAndMapController
+  mapGameObject: {fileID: 1008700691}
+  playerTransform: {fileID: 6544357969560538390}
+  missionArrow: {fileID: 7119847645591915778}
+  indicatorDot: {fileID: 832545155}
 --- !u!1 &8146803962068438312
 GameObject:
   m_ObjectHideFlags: 0

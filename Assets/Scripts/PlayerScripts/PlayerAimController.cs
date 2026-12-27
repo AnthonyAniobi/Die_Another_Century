@@ -11,14 +11,8 @@ public class PlayerAimController : MonoBehaviour
     public CinemachineCamera thirdPersonCamera;
     public CinemachineCamera firstPersonCamera;
 
-    [Header("Map")]
-    public GameObject mapUI;
-    public GameObject mapArrow;
-    public GameObject mapCircle;
-
     [Header("Aim UI")]
     public Image aimImage;
-
     public Sprite AimImageSprite;
     public Sprite selectImageSprite;
 
@@ -33,9 +27,7 @@ public class PlayerAimController : MonoBehaviour
     void Start()
     {
         SetCameraPriorities();
-        mapArrow.SetActive(isFollowingTarget);
-        mapCircle.SetActive(!isFollowingTarget);
-
+        
         // Ensure the aim image is initially inactive
         if (aimImage != null)
         {
@@ -58,12 +50,10 @@ public class PlayerAimController : MonoBehaviour
         {
             aimImage.sprite = selectImageSprite;
             aimImage.gameObject.SetActive(true);
-            mapUI.SetActive(false);
         }else
         {
             aimImage.sprite = AimImageSprite;
             aimImage.gameObject.SetActive(isAiming);
-            mapUI.SetActive(true);
         }
     }
 
@@ -76,8 +66,6 @@ public class PlayerAimController : MonoBehaviour
     public void SetFollowingTarget(bool isFollowing)
     {
         isFollowingTarget = isFollowing;
-        mapArrow.SetActive(isFollowingTarget);
-        mapCircle.SetActive(!isFollowingTarget);
     }
 
     void ToggleCamera()
