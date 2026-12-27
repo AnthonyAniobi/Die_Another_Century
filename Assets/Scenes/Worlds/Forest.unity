@@ -20388,6 +20388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 340861952271470902}
+  - component: {fileID: 1148748373254605709}
   m_Layer: 0
   m_Name: Wolf_Grey
   m_TagString: Untagged
@@ -20395,6 +20396,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!95 &1148748373254605709
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148748373254605708}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c68611338b97349eea29a7b593e849a5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1151530738167904466
 GameObject:
   m_ObjectHideFlags: 0
@@ -22876,7 +22899,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1928838116599140283
 GameObject:
   m_ObjectHideFlags: 0
@@ -28986,6 +29009,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4516452364797306170}
+  - component: {fileID: 4516452364797306171}
   m_Layer: 0
   m_Name: Chicken_White
   m_TagString: Untagged
@@ -29177,7 +29201,7 @@ Animator:
   m_GameObject: {fileID: 7677144522080302893}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 74b4ad4b7552549238cc1ffad8d5dcaa, type: 3}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e130751ba62f24158b685cb5555a1e5f, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -30749,6 +30773,28 @@ Transform:
   - {fileID: 6367221782265697280}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &4516452364797306171
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3883925678919729024}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b25736052bd8349f4b40e4e416360a29, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4525715504576978824
 GameObject:
   m_ObjectHideFlags: 0
@@ -33606,7 +33652,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5500142739253675891
 Transform:
   m_ObjectHideFlags: 0
@@ -37953,7 +37999,7 @@ GameObject:
   - component: {fileID: 6872071686971916261}
   - component: {fileID: 6872071686971916260}
   m_Layer: 0
-  m_Name: Rabbit 1
+  m_Name: Rabbit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43209,6 +43255,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8764592392458310664}
+  - component: {fileID: 8764592392458310665}
   m_Layer: 0
   m_Name: Cow_Red
   m_TagString: Untagged
@@ -43570,6 +43617,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9155381824108521683}
+  - component: {fileID: 9155381824108521684}
   m_Layer: 0
   m_Name: Crocodile_Green
   m_TagString: Untagged
@@ -45085,6 +45133,28 @@ Transform:
   - {fileID: 2257241704269964594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &8764592392458310665
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280368143371718322}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cbad0ebeedac84231b35aff0d0223bc4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8774300701197837871
 GameObject:
   m_ObjectHideFlags: 0
@@ -46669,6 +46739,28 @@ Transform:
   - {fileID: 1873269047142554089}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &9155381824108521684
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8378282931298120297}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4a628af7a0a1f4b19bc0c1441d9dabaf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &9166260351799145780
 Transform:
   m_ObjectHideFlags: 0
