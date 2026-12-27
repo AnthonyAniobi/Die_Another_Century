@@ -29566,6 +29566,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f749b0e3b6ba041dabc6c436da77750b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RabbitController
+  movementSpeed: 8
+  movementTimeLowerRange: 2
+  movementTimeUpperRange: 5
+  waitTimeLowerRange: 1
+  waitTimeUpperRange: 3
 --- !u!4 &6872185816382464882
 Transform:
   m_ObjectHideFlags: 0
