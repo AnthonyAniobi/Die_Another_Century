@@ -69,6 +69,8 @@ public class BanditNPC : MonoBehaviour
         }
     }
 
+    
+
     private float eyeDistance = 30f; // Distance the enemy can see
     private float viewRadius = 2f; // Radius of the lookout area
 }

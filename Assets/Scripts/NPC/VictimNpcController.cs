@@ -14,18 +14,21 @@ public class VictimNpcController : NpcController
     internal NpcMissionEnum npcMission = NpcMissionEnum.Rescue; // The current mission of the NPC
     
     private Transform playerTransform;
+    private float dieDelay = 1f; // Delay before removing the NPC after death
 
     public void Initialize(
         NpcMissionEnum npcMission = NpcMissionEnum.Rescue,
         float npcRunDistance = 1.5f,
         float npcLaggingDistance = 0.2f,
-        float npcLostDistance = 5.0f
+        float npcLostDistance = 5.0f,
+        float dieDelay = 1f
     )
     {
         this.npcMission = npcMission;
         this.npcRunDistance = npcRunDistance;
         this.npcLaggingDistance = npcLaggingDistance;
         this.npcLostDistance = npcLostDistance;
+        this.dieDelay = dieDelay;
     }
 
     void Update()
@@ -105,6 +108,30 @@ public class VictimNpcController : NpcController
             playerTransform = player;
             npcState = NpcStateEnum.Started;
         }
+    }
+
+    public override void NpcDies()
+    {
+        GameWorldManager gameWorldManager = FindAnyObjectByType<GameWorldManager>();
+        StopMoving();
+        animator.SetTrigger("Die");
+        if(gameWorldManager == null)
+        {
+            Debug.LogError("GameWorldManager not found in the scene.");
+        }
+        else
+        {
+            if(gameWorldManager.currentMissionData != null && gameWorldManager.currentChapter != null)
+            {
+                if(gameWorldManager.currentChapter.targetNpc == this.gameObject)
+                {
+                    gameWorldManager.ShowPopUpMessage("Mission Failed: Target NPC has died.");
+                    gameWorldManager.currentMissionData = null;
+                    gameWorldManager.currentMissionChapterIndex = 0;
+                }
+            }
+        }
+        RemoveNpcAfterDeath(dieDelay);
     }
 
     private bool IsPlayerInCloseRange()

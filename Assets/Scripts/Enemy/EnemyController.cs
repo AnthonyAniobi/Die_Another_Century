@@ -24,13 +24,18 @@ public class EnemyController : NpcController
     private int patrolAngle = 0; // 0 = North, 1= East, 2= South, 3= West movement direction in square patrol
     private bool isPatrolling = true; // whether the enemy is patrolling or idle / chasing
     private float chaseLostTimer = 0f; // timer for how long the enemy has been chasing the player
+    private float dieDelay = 1f; // delay before removing the enemy after death
 
-    public void Initialize(bool isPatrolling, float patrolTimeX = 2f, float patrolTimeZ = 2f)
+    public void Initialize(
+        bool isPatrolling, float patrolTimeX = 2f, float patrolTimeZ = 2f,
+    float dieDelay = 1f
+    )
     {
         this.Patroll = isPatrolling; // set wether the enemy is patrolling by default or not
         this.isPatrolling = isPatrolling;
         this.patroltimeX = patrolTimeX;
         this.patroltimeZ = patrolTimeZ;
+        this.dieDelay = dieDelay;
     }
     void Start()
     {
@@ -80,6 +85,14 @@ public class EnemyController : NpcController
         chaseTimer = chaseTime; // reset the chase timer if the player is still in view
         isPatrolling = false; // stop patrolling when chasing the player
         chaseLostTimer = chaseLostCooldown; // reset the chase lost timer for patrolling enemies
+    }
+
+    public override void NpcDies()
+    {
+        // stop moving and disable the enemy
+        StopMoving();
+        animator.SetTrigger("Die");
+        RemoveNpcAfterDeath(dieDelay);
     }
 
     private bool IsPlayerInAttackRange()

@@ -66,4 +66,22 @@ public static class EnemyTypeExtensions
                 return 1f; // Default attack delay for unknown types
         }
     }
+
+    public static float DieAnimationDuration(this EnemyTypeEnum enemyType)
+    {
+        switch (enemyType)
+        {
+            case EnemyTypeEnum.Brute:
+                return 1.5f; // Duration of the brute's die animation
+            case EnemyTypeEnum.Ninja:
+                return 1.0f; // Duration of the ninja's die animation
+            case EnemyTypeEnum.wolf:
+                return 1.2f; // Duration of the wolf's die animation
+            case EnemyTypeEnum.crocodile:
+                return 1.8f; // Duration of the crocodile's die animation
+            default:
+                Debug.LogWarning("Unknown enemy type: " + enemyType);
+                return 1.0f; // Default duration
+        }
+    }
 }
