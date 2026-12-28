@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1670248143574007775
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7295221284630633370}
+  - component: {fileID: 3772935245814475982}
+  - component: {fileID: 3804454486100108794}
+  - component: {fileID: 1580382639824588556}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7295221284630633370
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670248143574007775}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 382.10385, y: 6.1924, z: 322.76996}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3772935245814475982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670248143574007775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6c61d516ef34735a370e4fdcf4e4b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &3804454486100108794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670248143574007775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79382c0d15a7e400b84cb3bc69d7bca3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalDataManager
+  farmerNPCPrefab: {fileID: 9036735507186009628, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
+  womanNPCPrefab: {fileID: 7955055650402390870, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+  mordernPersonNPCPrefab: {fileID: 8527142493364070636, guid: baf777a47f3cf40fab9a5b1388399df8, type: 3}
+  playerPrefab: {fileID: 4167102446416771426, guid: 5c87b9c4337d24a7584643146a140a88, type: 3}
+  chickenPrefab: {fileID: 8112540856427089729, guid: 55f475fe2bda14216acd6ed80eca3b87, type: 3}
+  cowPrefab: {fileID: 8859161733904903664, guid: ca025c5134f0c4760bbeb816840bf68d, type: 3}
+  wolfPrefab: {fileID: 4208680906951069280, guid: 4c2e38e9fa847497a9883560444fce09, type: 3}
+  crocodilePrefab: {fileID: 132206145820578417, guid: 6a4ab3bb04ed2481384709767105a637, type: 3}
+  rabbitPrefab: {fileID: 7649140581012624526, guid: 488167d7c6af943ada2fd2e47af7593d, type: 3}
+  banditPrefab: {fileID: 3958385856688675130, guid: ea493c592e758464b800f7e7e7688dd1, type: 3}
+  woodenHousePlainPrefab: {fileID: 8290698480414284737, guid: 6bfdc16ef01ec4cbbb4f0d5f5a6a8e2a, type: 3}
+  woodenHouseTPrefab: {fileID: 1882872696796842649, guid: afbe3f4c647164c509ece508807b8092, type: 3}
+  woodenHouseLPrefab: {fileID: 1909006256619578484, guid: 84cfc5fb691ed4826acfc299a9590ff3, type: 3}
+  tavernPrefab: {fileID: 3677875920877916859, guid: 9596d252ac127404ab8659a9e70b8aca, type: 3}
+  windmillPrefab: {fileID: 1478829338302433607, guid: 172cba1e14ae642a6952703789b862ce, type: 3}
+  safeHousePrefab: {fileID: 3370687983071835231, guid: 6947d6a93dde34b5994a7569403f95f6, type: 3}
+  swordPrefab: {fileID: 100000, guid: 1b3a21602793b439b9a4c34f40b48f02, type: 3}
+  pistolPrefab: {fileID: 1694449805434718, guid: b4a5d81665c6d4567a33e87e6108c5c1, type: 3}
+  riflePrefab: {fileID: 1487774384131766, guid: e6f583f84d6714d59915d979416a7589, type: 3}
+  shotgunPrefab: {fileID: 1236257789494122, guid: 2edfc230167cd46b98d848e0aeabd8b5, type: 3}
+  RPGPrefab: {fileID: 1333326777411755026, guid: 29251c2bd4d6a4241bae2acb3cabef60, type: 3}
+  grenadeLauncherPrefab: {fileID: 7286026235472470073, guid: cc3414cce62e745a497eb8e34eaa7a61, type: 3}
+  playerFootstepClips:
+  - {fileID: 8300000, guid: 72f526a6a9890f643a88e85a61c86c8a, type: 3}
+  - {fileID: 8300000, guid: 85016e0f2b01da248b9663dd49a161b0, type: 3}
+  - {fileID: 8300000, guid: 186de84b3207156479abe98f4958fed0, type: 3}
+  - {fileID: 8300000, guid: 1a91fcd19acf1e54bba0945d9f390849, type: 3}
+  - {fileID: 8300000, guid: 14e8a8d2158bec840b56c54f5266e692, type: 3}
+  - {fileID: 8300000, guid: 29841e7d5bbfb5b419c9ad16ca8bc4c1, type: 3}
+  - {fileID: 8300000, guid: dd1af302b8902684d9381de1f2d3a5af, type: 3}
+  - {fileID: 8300000, guid: 67c8b33e424ccdc4486edf538ab91c5a, type: 3}
+  - {fileID: 8300000, guid: 274649b0e221539409070ebf6c18918b, type: 3}
+  - {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
+  playerLandingClip: {fileID: 8300000, guid: ff697d3070687ce4583faa0561a145a2, type: 3}
+--- !u!114 &1580382639824588556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670248143574007775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 178aa303b45d04e71a89f5c7c72b9936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomInput
+  screenInputEnabled: 1
