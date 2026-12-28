@@ -24,6 +24,7 @@ public class GlobalDataManager : MonoBehaviour
     public GameObject cowPrefab;
     public GameObject wolfPrefab;
     public GameObject crocodilePrefab; 
+    public GameObject rabbitPrefab; 
     public GameObject banditPrefab;
 
     // [Header("Sprites")]
