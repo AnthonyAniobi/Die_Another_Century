@@ -5469,6 +5469,7 @@ GameObject:
   - component: {fileID: 7446038428517646962}
   - component: {fileID: 4690959136880510946}
   - component: {fileID: 2469211915685754719}
+  - component: {fileID: 3624003704729552893}
   m_Layer: 0
   m_Name: Farmer
   m_TagString: Untagged
@@ -5485,9 +5486,9 @@ Transform:
   m_GameObject: {fileID: 9036735507186009628}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 349.84647, y: 6.192413, z: 343.52792}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1.35}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1359354180110073090}
   - {fileID: 8948153350732093779}
@@ -5536,6 +5537,31 @@ MonoBehaviour:
   canvas: {fileID: 2230180057397661536}
   isHatVisible: 1
   isPitchforkVisible: 1
+--- !u!143 &3624003704729552893
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9036735507186009628}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.7
+  m_Radius: 0.17
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.84, z: 0}
 --- !u!1 &9135928639809208821
 GameObject:
   m_ObjectHideFlags: 0
