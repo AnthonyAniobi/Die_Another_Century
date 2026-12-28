@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class AnimalNpcMoveController : MonoBehaviour
 {
     [Header("Animal NPC Move Controller")]
@@ -16,42 +17,27 @@ public class AnimalNpcMoveController : MonoBehaviour
     public AudioClip[] FootstepAudioClips;
     [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
 
-    [Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
-    public float Gravity = -15.0f;
-
-    
-    [Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
-    public float FallTimeout = 0.15f;
-
-    [Header("Player Grounded")]
-    [Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
-    public bool Grounded = true;
-
     // player
     private float _speed;
     private float _animationBlend;
     private float _targetRotation = 0.0f;
     private float _rotationVelocity;
-    private float _verticalVelocity;
-    private float _terminalVelocity = 53.0f;
-
-    private float _fallTimeoutDelta;
 
     // animation IDs
     private int _animIDSpeed;
+    private int _animIDMotionSpeed;
     
     private Animator _animator;
-    private CharacterController _controller;
+    private Rigidbody _rigidbody;
     private bool _hasAnimator;
     private NpcController _npcController;
 
     public void Initialize()
     {
         _hasAnimator = TryGetComponent(out _animator);
-        _controller = GetComponent<CharacterController>();
+        _rigidbody = GetComponent<Rigidbody>();
         _npcController = GetComponent<NpcController>();
         AssignAnimationIDs();
-        _fallTimeoutDelta = FallTimeout;
     }
 
     private void Start()
@@ -62,12 +48,17 @@ public class AnimalNpcMoveController : MonoBehaviour
     private void Update()
     {
         _hasAnimator = TryGetComponent(out _animator);
+    }
+
+    private void FixedUpdate()
+    {
         Move();
     }
 
     private void AssignAnimationIDs()
     {
         _animIDSpeed = Animator.StringToHash("Speed");
+        _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
     }
 
     private void Move()
@@ -82,7 +73,8 @@ public class AnimalNpcMoveController : MonoBehaviour
         if (_npcController.move == Vector2.zero) targetSpeed = 0.0f;
 
         // a reference to the players current horizontal velocity
-        float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
+        Vector3 velocity = _rigidbody.linearVelocity;
+        float currentHorizontalSpeed = new Vector3(velocity.x, 0.0f, velocity.z).magnitude;
 
         float speedOffset = 0.1f;
         float inputMagnitude = _npcController.move.magnitude;
@@ -95,7 +87,7 @@ public class AnimalNpcMoveController : MonoBehaviour
             // creates curved result rather than a linear one giving a more organic speed change
             // note T in Lerp is clamped, so we don't need to clamp our speed
             _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude,
-                Time.deltaTime * SpeedChangeRate);
+                Time.fixedDeltaTime * SpeedChangeRate);
 
             // round speed to 3 decimal places
             _speed = Mathf.Round(_speed * 1000f) / 1000f;
@@ -105,7 +97,7 @@ public class AnimalNpcMoveController : MonoBehaviour
             _speed = targetSpeed;
         }
         
-        _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
+        _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.fixedDeltaTime * SpeedChangeRate);
         if (_animationBlend < 0.01f) _animationBlend = 0f;
 
         // normalise input direction
@@ -117,19 +109,15 @@ public class AnimalNpcMoveController : MonoBehaviour
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg;// +
                                 //_mainCamera.transform.eulerAngles.y;
-            float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
-                RotationSmoothTime);
+            float rotation = Mathf.SmoothDampAngle(_rigidbody.rotation.eulerAngles.y, _targetRotation,
+                ref _rotationVelocity, RotationSmoothTime, Mathf.Infinity, Time.fixedDeltaTime);
 
             // rotate to face input direction relative to camera position
-            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+            _rigidbody.MoveRotation(Quaternion.Euler(0.0f, rotation, 0.0f));
         }
 
-
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
-        // Debug.Log($"Target Direction: {targetDirection}, Target Rotation: {_targetRotation}, Input Direction: {inputDirection}");
-        // move the player
-        _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) +
-                            new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+        _rigidbody.linearVelocity = targetDirection.normalized * _speed + Vector3.up * velocity.y;
 
         // update animator if using character
         if (_hasAnimator)
@@ -153,7 +141,7 @@ public class AnimalNpcMoveController : MonoBehaviour
             if (FootstepAudioClips.Length > 0)
             {
                 var index = Random.Range(0, FootstepAudioClips.Length);
-                AudioSource.PlayClipAtPoint(FootstepAudioClips[index], transform.TransformPoint(_controller.center), FootstepAudioVolume);
+                AudioSource.PlayClipAtPoint(FootstepAudioClips[index], _rigidbody.worldCenterOfMass, FootstepAudioVolume);
             }
         }
     }
@@ -162,7 +150,7 @@ public class AnimalNpcMoveController : MonoBehaviour
     {
         if (animationEvent.animatorClipInfo.weight > 0.5f)
         {
-            AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
+            AudioSource.PlayClipAtPoint(LandingAudioClip, _rigidbody.worldCenterOfMass, FootstepAudioVolume);
         }
     }
 }
