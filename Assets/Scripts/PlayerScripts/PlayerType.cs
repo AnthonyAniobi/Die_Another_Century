@@ -41,7 +41,7 @@ public class PlayerType : MonoBehaviour
         playerType = type;
         ActivatePlayerType(type);
         animator.avatar = GetAvatarForPlayerType(type);
-        sprite = type.GetSpriteForPlayerType();
+        sprite = GlobalDataManager.Instance.GetPlayerSprite(type);
         playerName = type.GetDisplayName();
         playerNameText.text = playerName;
         image.sprite = sprite;

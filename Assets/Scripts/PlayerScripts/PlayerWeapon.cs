@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class PlayerWeapon : MonoBehaviour
 {
+    public WeaponType weaponType;
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform bulletSpawnPoint;
     [SerializeField] private float bulletSpeed = 500f;
@@ -35,9 +36,9 @@ public class PlayerWeapon : MonoBehaviour
         readyToShoot = false;
         //
         animator.SetTrigger("RECOIL");
-        if(SoundManager.instance != null)
+        if(BackgroundMusic.Instance != null)
         {
-            SoundManager.instance.PlayShootingSound();
+            BackgroundMusic.Instance.PlayShootingSound(weaponType);
         }
 
         Vector3 shootingDirection = GetBulletDirection().normalized;
@@ -48,7 +49,6 @@ public class PlayerWeapon : MonoBehaviour
         
         Invoke("ResetShot", shotDelay);
     }
-
 
    
 

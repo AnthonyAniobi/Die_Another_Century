@@ -95,6 +95,20 @@ MonoBehaviour:
   - {fileID: 8300000, guid: fd5e3c1b4c76c448297e2e55410c7cce, type: 3}
   - {fileID: 8300000, guid: fcd07e944f0a443478a2d499c7b2eb0b, type: 3}
   playerLandingClip: {fileID: 8300000, guid: 4d71ed069204f45a99f74ddaebe3b994, type: 3}
+  pistolShotClip: {fileID: 8300000, guid: 99348524f0ef5b3469b6d1976f17370c, type: 3}
+  rifleShotClip: {fileID: 8300000, guid: 573a135cd46e947eaa20c702fe1a1091, type: 3}
+  shotgunShotClip: {fileID: 8300000, guid: a42a25bfe713e63498febabb408fceea, type: 3}
+  RPGShotClip: {fileID: 8300000, guid: a98537918d51770428f1314034a17112, type: 3}
+  grenadeLauncherShotClip: {fileID: 8300000, guid: a98537918d51770428f1314034a17112, type: 3}
+  menuMusicClip: {fileID: 8300000, guid: 60fccce83344f440b864aa55c2df23c8, type: 3}
+  gameAction1MusicClip: {fileID: 8300000, guid: 4d6bbaf9e4a12402984946ac5b272e01, type: 3}
+  gameAction2MusicClip: {fileID: 0}
+  ammoIndicatorPrefab: {fileID: 7960053419711004411, guid: dad69c66e792341f694145c0f27c807f, type: 3}
+  swatPlayerSprite: {fileID: 21300000, guid: 729b3c7e3ee6d41419d86cef67800010, type: 3}
+  specialForcesPlayerSprite: {fileID: 21300000, guid: 78977132204504785bcb19e9a855b9a8, type: 3}
+  warSoldierPlayerSprite: {fileID: 21300000, guid: 60aca43a1bdb542128cb74671a88afda, type: 3}
+  gasMaskSoldierPlayerSprite: {fileID: 21300000, guid: 8653a8fcab9b54a8fa049b10d261720d, type: 3}
+  futuristicPlayerSprite: {fileID: 21300000, guid: 7417b733191e548d4bddd9f2b74e7032, type: 3}
 --- !u!114 &1580382639824588556
 MonoBehaviour:
   m_ObjectHideFlags: 0

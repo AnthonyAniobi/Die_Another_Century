@@ -1,4 +1,5 @@
 using UnityEngine;
+using PlayerData;
 
 public class GlobalDataManager : MonoBehaviour
 {
@@ -63,17 +64,19 @@ public class GlobalDataManager : MonoBehaviour
     [Header("UI Elements")]
     public GameObject ammoIndicatorPrefab;
 
+    [Header("Player Sprites")]
+    public Sprite swatPlayerSprite;
+    public Sprite specialForcesPlayerSprite;
+    public Sprite warSoldierPlayerSprite;
+    public Sprite gasMaskSoldierPlayerSprite;
+    public Sprite futuristicPlayerSprite;
 
-
-    // [Header("Sprites")]
-
-    
 
     public GameObject GetWeaponPrefab(WeaponType weaponType)
     {
         switch (weaponType)
         {
-            case WeaponType.Sword:
+            case WeaponType.knife:
                 return swordPrefab;
             case WeaponType.Pistol:
                 return pistolPrefab;
@@ -83,7 +86,7 @@ public class GlobalDataManager : MonoBehaviour
                 return shotgunPrefab;
             case WeaponType.RPG:
                 return RPGPrefab;
-            case WeaponType.GrenadeLauncher:
+            case WeaponType.Grenade:
                 return grenadeLauncherPrefab;
             default:
                 Debug.LogWarning("GlobalDataManager: No prefab found for weapon type: " + weaponType);
@@ -91,11 +94,11 @@ public class GlobalDataManager : MonoBehaviour
         }
     }
 
-    public AudioClip weaponShotClip(WeaponType weaponType)
+    public AudioClip GetWeaponShotClip(WeaponType weaponType)
     {
         switch (weaponType)
         {
-            case WeaponType.Sword:
+            case WeaponType.knife:
                 return null; // No shot sound for sword
             case WeaponType.Pistol:
                 return pistolShotClip;
@@ -105,10 +108,30 @@ public class GlobalDataManager : MonoBehaviour
                 return shotgunShotClip;
             case WeaponType.RPG:
                 return RPGShotClip;
-            case WeaponType.GrenadeLauncher:
+            case WeaponType.Grenade:
                 return grenadeLauncherShotClip;
             default:
                 Debug.LogWarning("GlobalDataManager: No shot clip found for weapon type: " + weaponType);
+                return null;
+        }
+    }
+
+    public Sprite GetPlayerSprite(PlayerTypeEnum playerType)
+    {
+        switch (playerType)
+        {
+            case PlayerTypeEnum.Swat:
+                return swatPlayerSprite;
+            case PlayerTypeEnum.SpecialForces:
+                return specialForcesPlayerSprite;
+            case PlayerTypeEnum.WarSoldier:
+                return warSoldierPlayerSprite;
+            case PlayerTypeEnum.GasMaskSoldier:
+                return gasMaskSoldierPlayerSprite;
+            case PlayerTypeEnum.FuturisticSoldier:
+                return futuristicPlayerSprite;
+            default:
+                Debug.LogWarning("GlobalDataManager: No sprite found for player type: " + playerType);
                 return null;
         }
     }

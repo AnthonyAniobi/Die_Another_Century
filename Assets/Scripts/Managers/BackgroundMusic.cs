@@ -59,9 +59,9 @@ public class BackgroundMusic : MonoBehaviour
     }
 
 
-    public void PlayShootingSound(WeaponTypeEnum weaponType)
+    public void PlayShootingSound(WeaponType weaponType)
     {
-        AudioClip shootingSound = GlobalDataManager.Instance.GetWeaponShootingSound(weaponType);
+        AudioClip shootingSound = GlobalDataManager.Instance.GetWeaponShotClip(weaponType);
         if (shootingSound == null)
         {
             Debug.LogWarning("Shooting sound not found for weapon type: " + weaponType);
