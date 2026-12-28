@@ -1602,11 +1602,9 @@ GameObject:
   - component: {fileID: 7503054270133619092}
   - component: {fileID: 4562571896750488874}
   - component: {fileID: 438920790961992477}
-  - component: {fileID: 8550021679562011641}
   - component: {fileID: 6081008016386035544}
   - component: {fileID: 5488221336604428093}
   - component: {fileID: 2716384206958806570}
-  - component: {fileID: 5572505235148868164}
   m_Layer: 6
   m_Name: NpcArmature
   m_TagString: NPC
@@ -1702,23 +1700,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8550021679562011641
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3054152499350472684}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9e2ebe5d9ac84332a8111fce0dd0c1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NpcType
-  npcType: 0
-  workerObject: {fileID: 8979799321488697097}
-  womanObject: {fileID: 1965457158815502859}
-  workerAvatar: {fileID: 9000000, guid: a0a06ae1e1c044a49a150aa5e1bc82d7, type: 2}
-  womanAvatar: {fileID: 9000000, guid: 5b5dc9ec7ee894f589acc5ce2dee2391, type: 2}
 --- !u!114 &6081008016386035544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1762,36 +1743,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6cb246d8f16c4309850d159af0d64ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcMovementController
-  MoveSpeed: 2
-  SprintSpeed: 5.335
-  RotationSmoothTime: 0.12
-  SpeedChangeRate: 10
-  LandingAudioClip: {fileID: 8300000, guid: ff697d3070687ce4583faa0561a145a2, type: 3}
-  FootstepAudioClips:
-  - {fileID: 8300000, guid: 186de84b3207156479abe98f4958fed0, type: 3}
-  - {fileID: 8300000, guid: dd1af302b8902684d9381de1f2d3a5af, type: 3}
-  - {fileID: 8300000, guid: 274649b0e221539409070ebf6c18918b, type: 3}
-  - {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
-  FootstepAudioVolume: 0.5
-  Gravity: -15
-  FallTimeout: 0.15
-  Grounded: 1
---- !u!114 &5572505235148868164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3054152499350472684}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 508934d9d9da4424ca0777a4870b2373, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NpcLook
-  lookRadius: 3
-  lookDistance: 4
-  workerEyeTransform: {fileID: 8739655341466306297}
-  womanEyeTransform: {fileID: 2131070765462540788}
 --- !u!1 &3064199634479334410
 GameObject:
   m_ObjectHideFlags: 0
@@ -4098,8 +4049,8 @@ Transform:
   m_GameObject: {fileID: 6080461869348269586}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -1.68, z: 0}
-  m_LocalScale: {x: 3.5897436, y: 3.5897434, z: 3.5897434}
+  m_LocalPosition: {x: 0, y: -1.6799997, z: 0}
+  m_LocalScale: {x: 3.5897436, y: 3.589743, z: 3.589743}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 681284492236740576}
@@ -4154,7 +4105,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.15115544, g: 0.8113208, b: 0.003826994, a: 1}
+  m_Color: {r: 1, g: 1, b: 0.003826994, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5547,7 +5498,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7938536057493396921}
   m_Layer: 0
-  m_Name: NPC
+  m_Name: MordernPerson
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

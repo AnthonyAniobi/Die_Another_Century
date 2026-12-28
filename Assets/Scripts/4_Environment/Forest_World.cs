@@ -7,6 +7,10 @@ public class Forest_World : MonoBehaviour
     public GameObject farmFence;
     public GameObject woodTownFence;
     public GameObject brickTownFence;
+    public GameObject windmillPlain;
+    public GameObject windmillHill;
+    public GameObject cave;
+    public Terrain terrain;
     
     public Vector3[] getFenceBorder(GameObject parentFence)
     {
