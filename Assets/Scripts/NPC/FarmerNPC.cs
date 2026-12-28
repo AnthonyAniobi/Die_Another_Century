@@ -2,15 +2,31 @@ using UnityEngine;
 
 public class FarmerNPC : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private GameObject hat;
+    [SerializeField] private GameObject pitchfork;
+    [SerializeField] private Canvas canvas;
+
+    public bool isHatVisible = true;
+    public bool isPitchforkVisible = true;
+
     void Start()
     {
-        
+        canvas.worldCamera = Camera.main;
+        UpdateAppearance();
     }
 
-    // Update is called once per frame
-    void Update()
+    void Initialize(bool hatVisible, bool pitchforkVisible)
     {
-        
+        isHatVisible = hatVisible;
+        isPitchforkVisible = pitchforkVisible;
+        UpdateAppearance();
     }
+
+    private void UpdateAppearance()
+    {
+        hat.SetActive(isHatVisible);
+        pitchfork.SetActive(isPitchforkVisible);
+    }
+
+    
 }
