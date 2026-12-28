@@ -27,6 +27,11 @@ public class GlobalDataManager : MonoBehaviour
     public GameObject rabbitPrefab; 
     public GameObject banditPrefab;
 
+    [Header("Audio Clips")]
+    public AudioClip[] playerFootstepClips;
+    public AudioClip playerLandingClip;
+
+
     // [Header("Sprites")]
 
     
