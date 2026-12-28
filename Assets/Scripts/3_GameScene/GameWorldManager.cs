@@ -3,7 +3,7 @@ using UnityEngine;
 public class GameWorldManager : MonoBehaviour
 {
     [Header("Game World Settings")]
-    public GameObject playerPrefab;
+    
     public Vector3 playerSpawnPosition;
 
     //
@@ -11,18 +11,15 @@ public class GameWorldManager : MonoBehaviour
 
     void Start()
     {
-        // InitializePlayer();
+        InitializePlayer(playerSpawnPosition);
     }
 
     private void InitializePlayer(Vector3 spawnPosition)
     {
-        if (playerPrefab == null)
-        {
-            Debug.LogError("GameWorldManager: playerPrefab is not assigned.");
-            return;
-        }
-
-        playerInstance = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
+        
+        playerInstance = Instantiate(
+            GlobalDataManager.Instance.playerPrefab
+            , spawnPosition, Quaternion.identity);
         PlayerType playerType = playerInstance.GetComponentInChildren<PlayerType>(true);
         if (playerType == null)
         {
@@ -36,6 +33,6 @@ public class GameWorldManager : MonoBehaviour
             return;
         }
 
-        playerType.InitializePlayerType(GameManager.Instance.selectedPlayerType);
+        // playerType.InitializePlayerType(GameManager.Instance.selectedPlayerType);
     }
 }
