@@ -1728,9 +1728,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3054152499350472684}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdfcd101453594abba15c2263e710494, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a3a90343787a475bbe235b6203e61cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NpcController
+  m_EditorClassIdentifier: Assembly-CSharp::VictimNpcController
   playerDiscoveryDistance: 2
   npcRunDistance: 3.5
   npcLaggingDistance: 1.5

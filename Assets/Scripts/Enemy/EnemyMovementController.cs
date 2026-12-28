@@ -48,7 +48,7 @@ public class EnemyMovementController : MonoBehaviour
     private int _animIDMotionSpeed;
     private Animator _animator;
     private CharacterController _controller;
-    private EnemyController _enemyController;
+    private NpcController _npcController;
 
     private bool _hasAnimator;
 
@@ -56,7 +56,7 @@ public class EnemyMovementController : MonoBehaviour
     {
         _hasAnimator = TryGetComponent(out _animator);
         _controller = GetComponent<CharacterController>();
-        _enemyController = GetComponent<EnemyController>();
+        _npcController = GetComponent<NpcController>();
         AssignAnimationIDs();
         _fallTimeoutDelta = FallTimeout;
     }
@@ -99,19 +99,19 @@ public class EnemyMovementController : MonoBehaviour
     private void Move()
     {
         // set target speed based on move speed, sprint speed and if sprint is pressed
-        float targetSpeed = _enemyController.sprinting ? SprintSpeed : MoveSpeed;
+        float targetSpeed = _npcController.sprinting ? SprintSpeed : MoveSpeed;
 
         // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 
         // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
         // if there is no input, set the target speed to 0
-        if (_enemyController.moveDirection == Vector2.zero) targetSpeed = 0.0f;
+        if (_npcController.move == Vector2.zero) targetSpeed = 0.0f;
 
         // a reference to the players current horizontal velocity
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
 
         float speedOffset = 0.1f;
-        float inputMagnitude = _enemyController.moveDirection.magnitude;
+        float inputMagnitude = _npcController.move.magnitude;
         
 
         // accelerate or decelerate to target speed
@@ -135,11 +135,11 @@ public class EnemyMovementController : MonoBehaviour
         if (_animationBlend < 0.01f) _animationBlend = 0f;
 
         // normalise input direction
-        Vector3 inputDirection = new Vector3(_enemyController.moveDirection.x, 0.0f, _enemyController.moveDirection.y).normalized;
+        Vector3 inputDirection = new Vector3(_npcController.move.x, 0.0f, _npcController.move.y).normalized;
 
         // note: Vector2's != operator uses approximation so is not floating point error prone, and is cheaper than magnitude
         // if there is a move input rotate player when the player is moving
-        if (_enemyController.moveDirection != Vector2.zero)
+        if (_npcController.move != Vector2.zero)
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg;// +
                                 //_mainCamera.transform.eulerAngles.y;

@@ -41,7 +41,7 @@ public class NpcLook : MonoBehaviour
             if(hit.collider.CompareTag("Player"))
             {
                 // Debug.Log("Player sighted by enemy lookout!");
-                gameObject.GetComponent<NpcController>().SetPlayerTransform(hit.transform);
+                gameObject.GetComponent<VictimNpcController>().SetPlayerTransform(hit.transform);
             } 
             DebugExtension.DrawSphereCast(npcEyeTransform.position, lookRadius, npcEyeTransform.forward, hit.distance, Color.green);
         }

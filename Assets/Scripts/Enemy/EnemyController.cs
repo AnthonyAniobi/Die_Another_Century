@@ -2,7 +2,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour
+public class EnemyController : NpcController
 {
     public bool Patroll = true; // whether the enemy is patrolling or idle / chasing
     
@@ -18,12 +18,6 @@ public class EnemyController : MonoBehaviour
     [Tooltip("Position of the player")]
     public Vector3 playerPosition; // reference to the player's transform if found
     
-
-    // controls for movement
-    // this will serve like a realtime input into the movement controller
-    // imagine this as a virtual joystick that the enemy AI can control
-    internal Vector2 moveDirection = Vector2.zero; // current move direction
-    internal bool sprinting = false; // whether the enemy is sprinting
 
     // timers for movement
     private float chaseTimer = 0f;
@@ -79,7 +73,7 @@ public class EnemyController : MonoBehaviour
     public void SetPlayerTransform(Vector3 player)
     {
         playerPosition = new Vector3(player.x, player.y, player.z);
-        moveDirection = new Vector2(
+        move = new Vector2(
             playerPosition.x - transform.position.x, 
             playerPosition.z - transform.position.z).normalized;
         sprinting = true;
@@ -101,7 +95,7 @@ public class EnemyController : MonoBehaviour
     }
     private void StopMoving(bool resetChaseTimer = true)
     {
-        moveDirection = Vector2.zero;
+        move = Vector2.zero;
         playerPosition = Vector3.zero;
         sprinting = false;
 
@@ -113,7 +107,7 @@ public class EnemyController : MonoBehaviour
 
     internal void EnemyHit(Vector3 hitDirection) // if enemy is hit move in hit direction
     {
-        moveDirection = new Vector2(hitDirection.x, hitDirection.z).normalized;
+        move = new Vector2(hitDirection.x, hitDirection.z).normalized;
         sprinting = true;
         chaseTimer = hitReactionTime; // reset the chase timer if the player is still in view
         isPatrolling = false; // stop patrolling when chasing the player
@@ -124,27 +118,26 @@ public class EnemyController : MonoBehaviour
     {
         // turn 90 degrees to the right and move forward with the patrol length and walk speed
         patrolAngle = (patrolAngle + 1) % 4;
-        // moveDirection = patrolAngle 
         switch(patrolAngle)
         {
             case 0:
-                moveDirection = Vector2.up;    // North
+                move = Vector2.up;    // North
                 chaseTimer = patroltimeZ; // set the chase timer to the patrol time for vertical movement
                 break;
             case 1:
-                moveDirection = Vector2.right; // East
+                move = Vector2.right; // East
                 chaseTimer = patroltimeX; // set the chase timer to the patrol time for horizontal movement
                 break;
             case 2:
-                moveDirection = Vector2.down;  // South
+                move = Vector2.down;  // South
                 chaseTimer = patroltimeZ; // set the chase timer to the patrol time for vertical movement
                 break;
             case 3:
-                moveDirection = Vector2.left;  // West
+                move = Vector2.left;  // West
                 chaseTimer = patroltimeX; // set the chase timer to the patrol time for horizontal movement
                 break;
             default: 
-                moveDirection = Vector2.zero;
+                move = Vector2.zero;
                 Debug.LogWarning("Invalid patrol angle: " + patrolAngle);
                 break;
         }
