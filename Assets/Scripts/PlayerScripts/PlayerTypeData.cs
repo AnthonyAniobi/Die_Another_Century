@@ -110,57 +110,22 @@ namespace PlayerData
             }
         }
     
-        public static Sprite GetSpriteForPlayerType(this PlayerTypeEnum playerType)
-        {
-            switch (playerType)
-            {
-                case PlayerTypeEnum.WarSoldier:
-                    return Resources.Load<Sprite>("Sprites/Avatars/WarSoldier");
-                case PlayerTypeEnum.Swat:
-                    return Resources.Load<Sprite>("Sprites/Avatars/Swat");
-                case PlayerTypeEnum.GasMaskSoldier:
-                    return Resources.Load<Sprite>("Sprites/Avatars/GasMask");
-                case PlayerTypeEnum.SpecialForces:
-                    return Resources.Load<Sprite>("Sprites/Avatars/SpecialForces");
-                case PlayerTypeEnum.FuturisticSoldier:
-                    return Resources.Load<Sprite>("Sprites/Avatars/FuturisticTrooper");
-                default:
-                    return null;
-            }
-        }
-        
-        // public static int GetPlayerWeaponCapacity(this PlayerTypeEnum playerType, WeaponType weaponType)
+        // public static Sprite GetSpriteForPlayerType(this PlayerTypeEnum playerType)
         // {
         //     switch (playerType)
         //     {
         //         case PlayerTypeEnum.WarSoldier:
-        //             ;
+        //             return Resources.Load<Sprite>("Sprites/Avatars/WarSoldier");
         //         case PlayerTypeEnum.Swat:
-        //             return new List<WeaponData>
-        //             {
-        //                 new WeaponData(WeaponType.Shotgun, 32),
-        //                 new WeaponData(WeaponType.Pistol, 48)
-        //             };
+        //             return Resources.Load<Sprite>("Sprites/Avatars/Swat");
         //         case PlayerTypeEnum.GasMaskSoldier:
-        //             return new List<WeaponData>
-        //             {
-        //                 new WeaponData(WeaponType.RPG, 150),
-        //                 new WeaponData(WeaponType.knife, 1)
-        //             };
+        //             return Resources.Load<Sprite>("Sprites/Avatars/GasMask");
         //         case PlayerTypeEnum.SpecialForces:
-        //             return new List<WeaponData>
-        //             {
-        //                 new WeaponData(WeaponType.RPG, 1),
-        //                 new WeaponData(WeaponType.Pistol, 48)
-        //             };
+        //             return Resources.Load<Sprite>("Sprites/Avatars/SpecialForces");
         //         case PlayerTypeEnum.FuturisticSoldier:
-        //             return new List<WeaponData>
-        //             {
-        //                 new WeaponData(WeaponType.Rifle, 120),
-        //                 new WeaponData(WeaponType.RPG, 150)
-        //             };
+        //             return Resources.Load<Sprite>("Sprites/Avatars/FuturisticTrooper");
         //         default:
-        //             return new List<WeaponData>();
+        //             return null;
         //     }
         // }
     }

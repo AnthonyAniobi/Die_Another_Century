@@ -44,10 +44,18 @@ public class GlobalDataManager : MonoBehaviour
     public GameObject shotgunPrefab;
     public GameObject RPGPrefab;
     public GameObject grenadeLauncherPrefab;
+    
 
     [Header("Audio Clips")]
     public AudioClip[] playerFootstepClips;
     public AudioClip playerLandingClip;
+    // public 
+    
+    [Header("Music Clips")]
+    public AudioClip menuMusicClip;
+    public AudioClip gameAction1MusicClip;
+    public AudioClip gameAction2MusicClip;
+
 
 
     // [Header("Sprites")]
