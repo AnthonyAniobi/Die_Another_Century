@@ -4415,7 +4415,7 @@ GameObject:
   - component: {fileID: 5279855130781530302}
   - component: {fileID: 3529898823399559106}
   - component: {fileID: 6059156441692459665}
-  - component: {fileID: 6192738318383345939}
+  - component: {fileID: 1558744499718880782}
   - component: {fileID: 3719935463848643079}
   - component: {fileID: 4290458143484777080}
   - component: {fileID: 6028630222949061887}
@@ -4535,7 +4535,7 @@ MonoBehaviour:
   ninjaAvatar: {fileID: 9000000, guid: cd8ba20c6568b4b90b5fc9be9d1b37eb, type: 3}
   bruteEyeLevelTransform: {fileID: 6926440887734835467}
   ninjaEyeLevelTransform: {fileID: 4627410605655722055}
---- !u!114 &6192738318383345939
+--- !u!114 &1558744499718880782
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4544,13 +4544,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5459922108238694513}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d79df78d58bde4086912ad444544ea99, type: 3}
+  m_Script: {fileID: 11500000, guid: ebfeddc5eafe84822a364d37437b0df7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyLookout
-  eyeDistance: 30
-  bruteEyeLevelTransform: {fileID: 6926440887734835467}
-  ninjaEyeLevelTransform: {fileID: 4627410605655722055}
-  viewRadius: 1
+  m_EditorClassIdentifier: Assembly-CSharp::NpcLookout
   canSeePlayer: 0
   canAttackPlayer: 0
 --- !u!114 &3719935463848643079

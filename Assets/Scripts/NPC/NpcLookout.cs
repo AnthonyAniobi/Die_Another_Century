@@ -1,6 +1,6 @@
 using UnityEngine;
-
-public class EnemyLookout : MonoBehaviour
+ 
+public class NpcLookout : MonoBehaviour
 {
     private Transform playerEyeLevelTransform;
     private float eyeDistance = 30f; // Distance the enemy can see
@@ -31,8 +31,8 @@ public class EnemyLookout : MonoBehaviour
             if(hit.collider.CompareTag("Player"))
             {
                 canAttackPlayer = true;
-                gameObject.GetComponent<EnemyController>().SetPlayerTransform(hit.transform.position);
-            }
+                gameObject.GetComponent<NpcController>().SetPlayerTransform(hit.transform);
+            } 
             else
             {
                 canSeePlayer = false;

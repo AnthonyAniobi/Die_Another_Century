@@ -70,9 +70,9 @@ public class EnemyController : NpcController
         }
     }
     
-    public void SetPlayerTransform(Vector3 player)
+    public override void SetPlayerTransform(Transform player)
     {
-        playerPosition = new Vector3(player.x, player.y, player.z);
+        playerPosition = player.position;
         move = new Vector2(
             playerPosition.x - transform.position.x, 
             playerPosition.z - transform.position.z).normalized;

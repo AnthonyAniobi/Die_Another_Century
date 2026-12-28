@@ -48,7 +48,7 @@ public class VictimNpcController : NpcController
         }
     }
     
-    public void SetPlayerTransform(Transform player)
+    public override void SetPlayerTransform(Transform player)
     {
         playerTransform = player;
         npcState = NpcStateEnum.Rescuing;

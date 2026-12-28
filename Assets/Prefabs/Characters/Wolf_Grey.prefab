@@ -794,9 +794,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7373382711891761934}
   - component: {fileID: 5522783980739228606}
-  - component: {fileID: 6035135816514514691}
   - component: {fileID: 5616923624012565711}
   - component: {fileID: 7863784194218462424}
+  - component: {fileID: 732389311232506102}
   m_Layer: 0
   m_Name: Wolf_Grey
   m_TagString: Untagged
@@ -812,7 +812,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4208680906951069280}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 349.264, y: 6.19, z: 343.8}
   m_LocalScale: {x: 80, y: 80, z: 80}
   m_ConstrainProportionsScale: 1
@@ -844,20 +844,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6035135816514514691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4208680906951069280}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d79df78d58bde4086912ad444544ea99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyLookout
-  canSeePlayer: 0
-  canAttackPlayer: 0
 --- !u!54 &5616923624012565711
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -904,6 +890,27 @@ MonoBehaviour:
   LandingAudioClip: {fileID: 0}
   FootstepAudioClips: []
   FootstepAudioVolume: 0.5
+--- !u!65 &732389311232506102
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4208680906951069280}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.008438492, y: 0.016000314, z: 0.03170472}
+  m_Center: {x: -0.0020254136, y: 0.007000569, z: -0.0027839707}
 --- !u!1 &4313703828832591554
 GameObject:
   m_ObjectHideFlags: 0
