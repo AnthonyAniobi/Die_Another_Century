@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 178aa303b45d04e71a89f5c7c72b9936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomInput
-  screenInputEnabled: 1
+  screenInputEnabled: 0
 --- !u!114 &6901030437800131584
 MonoBehaviour:
   m_ObjectHideFlags: 0

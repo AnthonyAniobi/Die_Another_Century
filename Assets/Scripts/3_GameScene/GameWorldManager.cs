@@ -35,4 +35,9 @@ public class GameWorldManager : MonoBehaviour
 
         // playerType.InitializePlayerType(GameManager.Instance.selectedPlayerType);
     }
+
+    public void ShowPopUpMessage(string message)
+    {
+        
+    }
 }
