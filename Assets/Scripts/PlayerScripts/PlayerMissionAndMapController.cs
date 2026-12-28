@@ -5,30 +5,28 @@ public class PlayerMissionAndMapController : MonoBehaviour
 {
     // handle the player's mission and map logic here
     [Header("Map Settings")]
-    public GameObject mapGameObject;
+    public GameObject mapCamera;
     public Transform playerTransform;
 
     [Header("Mission Settings")]
     public TextMeshProUGUI missionText;
-    public GameObject missionArrow;
-    public GameObject indicatorDot;
 
     //
-    private float mapObjectHeight;
+    private float mapCameraHeight; // 48
     private bool isInMission = false;
     // private Vector3 missionLocation = new Vector3(0, 0, 0);
 
     void Start()
     {
-        mapObjectHeight = mapGameObject.transform.position.y;
+        mapCameraHeight = mapCamera.transform.position.y;
         SetMissionState(isInMission);
     }
 
     void Update()
     {
-        mapGameObject.transform.position = new Vector3(
+        mapCamera.transform.position = new Vector3(
             playerTransform.position.x, 
-            mapObjectHeight,
+            mapCameraHeight,
             playerTransform.position.z
         );
         // if(isInMission)
@@ -45,8 +43,6 @@ public class PlayerMissionAndMapController : MonoBehaviour
     private void SetMissionState(bool inMission)
     {
         isInMission = inMission;
-        missionArrow.SetActive(inMission);
-        missionText.gameObject.SetActive(inMission);
-        indicatorDot.SetActive(!inMission);
+        
     }
 }

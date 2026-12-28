@@ -8,7 +8,7 @@ public class Forest_World : MonoBehaviour
     public GameObject woodTownFence;
     public GameObject brickTownFence;
     
-    public Vector3[4] getFenceBorder(GameObject parentFence)
+    public Vector3[] getFenceBorder(GameObject parentFence)
     {
         // get all the fence children in the parent fence
         Transform[] fenceChildren = parentFence.GetComponentsInChildren<Transform>();
@@ -18,6 +18,7 @@ public class Forest_World : MonoBehaviour
         fenceBorder[1] = fenceChildren[0].position;
         fenceBorder[2] = fenceChildren[0].position;
         fenceBorder[3] = fenceChildren[0].position;
+        // Loop through each fence child to find the outermost positions
         int index = 0;
         foreach (Transform fence in fenceChildren)
         {
