@@ -3,8 +3,7 @@ using UnityEngine;
 public class BackgroundMusic : MonoBehaviour
 {
     public static BackgroundMusic Instance { get; private set; }
-    private AudioClip menuMusic;
-    private AudioClip gameMusic;
+    
     private AudioSource audioSource;
     private float volume = 1.0f; // Default volume
 
@@ -20,7 +19,6 @@ public class BackgroundMusic : MonoBehaviour
             DontDestroyOnLoad(gameObject);
             audioSource = GetComponent<AudioSource>();
             audioSource.volume = volume;
-            LoadAudioClips();
         }
     }
 
@@ -31,6 +29,7 @@ public class BackgroundMusic : MonoBehaviour
 
     void PlayMenuMusic()
     {
+        AudioClip menuMusic = GlobalDataManager.Instance.menuMusicClip;
         if(audioSource.isPlaying && audioSource.clip == menuMusic)
         {
             return; // Already playing menu music
@@ -42,6 +41,7 @@ public class BackgroundMusic : MonoBehaviour
 
     public void PlayGameMusic()
     {
+        AudioClip gameMusic = GlobalDataManager.Instance.gameAction1MusicClip;
         if(audioSource.isPlaying && audioSource.clip == gameMusic)
         {
             return; // Already playing game music
@@ -59,9 +59,16 @@ public class BackgroundMusic : MonoBehaviour
     }
 
 
-    private void LoadAudioClips()
+    public void PlayShootingSound(WeaponTypeEnum weaponType)
     {
-        menuMusic = Resources.Load<AudioClip>("Sound/MenuMusic");
-        gameMusic = Resources.Load<AudioClip>("Sound/GameMusic");
+        AudioClip shootingSound = GlobalDataManager.Instance.GetWeaponShootingSound(weaponType);
+        if (shootingSound == null)
+        {
+            Debug.LogWarning("Shooting sound not found for weapon type: " + weaponType);
+            return;
+        }
+        audioSource.PlayOneShot(shootingSound);
     }
+    
+
 }

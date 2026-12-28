@@ -115,7 +115,7 @@ public class PlayerAttackController : MonoBehaviour
         }
         
         // then add the new weapon to the correct arm based on the player type
-        GameObject weaponPrefab = WeaponManager.Instance.GetWeaponPrefab(weaponType);
+        GameObject weaponPrefab = GlobalDataManager.Instance.GetWeaponPrefab(weaponType);
         if (weaponPrefab != null)
         {
             Debug.Log("Weapon Controller found for: " + weaponType.GetWeaponName());
