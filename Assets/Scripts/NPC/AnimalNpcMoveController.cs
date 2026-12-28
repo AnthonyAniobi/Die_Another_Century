@@ -5,16 +5,16 @@ public class AnimalNpcMoveController : MonoBehaviour
 {
     [Header("Animal NPC Move Controller")]
     
-    public float MoveSpeed = 2.0f;
+    private float MoveSpeed;
 
-    public float SprintSpeed = 5.335f;
+    private float SprintSpeed;
 
-    public float RotationSmoothTime = 0.12f;
+    private float RotationSmoothTime;
 
-    public float SpeedChangeRate = 10.0f;
+    private float SpeedChangeRate;
 
-    public AudioClip LandingAudioClip;
-    public AudioClip[] FootstepAudioClips;
+    private AudioClip LandingAudioClip;
+    private AudioClip[] FootstepAudioClips;
     [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
 
     // player
@@ -32,8 +32,21 @@ public class AnimalNpcMoveController : MonoBehaviour
     private bool _hasAnimator;
     private NpcController _npcController;
 
-    public void Initialize()
+    public void Initialize(
+        float moveSpeed = 2.0f,
+        float sprintSpeed = 5.335f,
+        float rotationSmoothTime = 0.12f,
+        float speedChangeRate = 10.0f,
+        AudioClip landingAudioClip = null,
+        AudioClip[] footstepAudioClips = null
+    )
     {
+        MoveSpeed = moveSpeed;
+        SprintSpeed = sprintSpeed;
+        RotationSmoothTime = rotationSmoothTime;
+        SpeedChangeRate = speedChangeRate;
+        LandingAudioClip = landingAudioClip;
+        FootstepAudioClips = footstepAudioClips;
         _hasAnimator = TryGetComponent(out _animator);
         _rigidbody = GetComponent<Rigidbody>();
         _npcController = GetComponent<NpcController>();

@@ -1,7 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-
+ 
 public class EnemyController : NpcController
 {
     public bool Patroll = true; // whether the enemy is patrolling or idle / chasing

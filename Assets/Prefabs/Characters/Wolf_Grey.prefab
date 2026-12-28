@@ -794,6 +794,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7373382711891761934}
   - component: {fileID: 5522783980739228606}
+  - component: {fileID: -2002474401909251488}
   - component: {fileID: 5616923624012565711}
   - component: {fileID: 7863784194218462424}
   - component: {fileID: 732389311232506102}
@@ -844,6 +845,26 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-2002474401909251488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4208680906951069280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0688e4861849a4f26a618643cf2a1edb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  Patroll: 1
+  patroltimeX: 2
+  patroltimeZ: 2
+  chaseTime: 2
+  hitReactionTime: 1.5
+  chaseLostCooldown: 3
+  attackRange: 1.5
+  playerPosition: {x: 0, y: 0, z: 0}
 --- !u!54 &5616923624012565711
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -883,12 +904,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a7335cbdc55d467d84a188b37862bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalNpcMoveController
-  MoveSpeed: 2
-  SprintSpeed: 5.335
-  RotationSmoothTime: 0.12
-  SpeedChangeRate: 10
-  LandingAudioClip: {fileID: 0}
-  FootstepAudioClips: []
   FootstepAudioVolume: 0.5
 --- !u!65 &732389311232506102
 BoxCollider:
