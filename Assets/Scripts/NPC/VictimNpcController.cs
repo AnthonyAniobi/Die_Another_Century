@@ -42,7 +42,7 @@ public class VictimNpcController : NpcController
         if(IsPlayerInCloseRange() && npcState.MissionInProgress())
         {
             StopMoving();
-            npcState = NpcStateEnum.Rescuing;
+            npcState = NpcStateEnum.Started;
             isRescuing = true;
         }
         else
@@ -59,7 +59,7 @@ public class VictimNpcController : NpcController
                     playerTransform.position.x - transform.position.x, 
                     playerTransform.position.z - transform.position.z).normalized;
                 sprinting = Vector3.Distance(transform.position, playerTransform.position) > npcRunDistance;
-                npcState = NpcStateEnum.Rescuing;
+                npcState = NpcStateEnum.Started;
                 isRescuing = true;
             }
         }
@@ -67,13 +67,38 @@ public class VictimNpcController : NpcController
     
     public override void SetPlayerTransform(Transform player)
     {
-        if(npcState == NpcStateEnum.NotStarted)
+        GameWorldManager gameWorldManager = FindAnyObjectByType<GameWorldManager>();
+        if(gameWorldManager == null)
+        {
+            Debug.LogError("GameWorldManager not found in the scene.");
+            return;
+        }
+        if(
+            npcState == NpcStateEnum.NotStarted
+            && npcMission == NpcMissionEnum.Request
+            && gameWorldManager.currentMissionData == null
+            ) // if the npc mission has not started yet and the npc is requesting a mission and the player has no active mission then start negotiating
         {
             // if the npc mission has not started yet start negotiating
-            // also check if the player has an active mission with a different npc, 
-            // if so then the npc will not start negotiating
             npcState = NpcStateEnum.Negotiating;
-        }else if(npcState == NpcStateEnum.Negotiating && playerMissionNpc == this)
+        }else if(
+            npcState == NpcStateEnum.NotStarted 
+            && npcMission == NpcMissionEnum.Escort
+            && gameWorldManager.currentMissionData == null
+        )   // if the npc mission has not started yet and the npc is escorting a mission and the player has no active mission then start negotiating
+        {
+            npcState = NpcStateEnum.Negotiating;
+        }
+        // for rescuing npcs they start in negotiating mode. this is because the player
+        // negotiates their rescue with the requesting npc. the requesting npc starts the mission
+        else if(
+            npcState == NpcStateEnum.Negotiating
+            && gameWorldManager.currentMissionData != null
+            && (
+                gameWorldManager.currentMissionData.requestingNpc == this.gameObject
+                || gameWorldManager.currentChapter.targetNpc == this.gameObject
+            )
+        )
         {
             // if the npc is negotiating and the player has accepted the mission then start the mission
             npcState = NpcStateEnum.Started;

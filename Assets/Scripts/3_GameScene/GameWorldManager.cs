@@ -7,7 +7,26 @@ public class GameWorldManager : MonoBehaviour
     public Vector3 playerSpawnPosition;
 
     //
-    private GameObject playerInstance;
+    internal GameObject playerInstance;
+    internal MissionData currentMissionData;
+    internal int currentMissionChapterIndex = 0;
+
+    public MissionChapter currentChapter
+    {
+        get
+        {
+            if (currentMissionData != null && currentMissionData.missionChapters != null && currentMissionChapterIndex >= 0 && currentMissionChapterIndex < currentMissionData.missionChapters.Count)
+            {
+                return currentMissionData.missionChapters[currentMissionChapterIndex];
+            }
+            else
+            {
+                Debug.LogWarning("GameWorldManager: Current mission chapter is not available.");
+                return null;
+            }
+        }
+    }
+    
 
     void Start()
     {

@@ -6,11 +6,11 @@ public class MissionData
 {
     public GameObject requestingNpc; // the npc requesting the mission
     
-    public List<MissionChapterEnum> missionChapters; // the chapters of the mission, each chapter has a target npc and a target location
+    public List<MissionChapter> missionChapters; // the chapters of the mission, each chapter has a target npc and a target location
     public NpcMissionEnum missionType; // the type of mission (request, rescue, escort)
 }
 
-public class MissionChapterEnum
+public class MissionChapter
 {
     public GameObject targetNpc; // the npc that is the target of the mission (the one that needs to be rescued or escorted)
     public GameObject targetLocation; // the location that the npc needs to be escorted to or the location that the rescued npc needs to be taken to
