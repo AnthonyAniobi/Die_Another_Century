@@ -2,29 +2,21 @@ using UnityEngine;
 
 public class EnemyLookout : MonoBehaviour
 {
-    [SerializeField] private float eyeDistance = 30f; // Distance the enemy can see
-    [SerializeField] private Transform bruteEyeLevelTransform; // Reference to the player's eye level
-    [SerializeField] private Transform ninjaEyeLevelTransform; // Reference to the player's eye level
-    [SerializeField] private float viewRadius = 2f; // Radius of the lookout area
-    
     private Transform playerEyeLevelTransform;
+    private float eyeDistance = 30f; // Distance the enemy can see
+    private float viewRadius = 2f; // Radius of the lookout area
     public bool canSeePlayer = false; // Flag to indicate if the enemy can see the player
     public bool canAttackPlayer = false; // Flag to indicate if the enemy can attack the player
 
-    public void Initialize(EnemyTypeEnum enemyType)
+    public void Initialize(
+        Transform eyeTransform,
+        float eyeDistance,
+        float viewRadius
+    )
     {
-        switch (enemyType)
-        {
-            case EnemyTypeEnum.Brute:
-                playerEyeLevelTransform = bruteEyeLevelTransform;
-                break;
-            case EnemyTypeEnum.Ninja:
-                playerEyeLevelTransform = ninjaEyeLevelTransform;
-                break;
-            default:
-                Debug.LogWarning("Unknown enemy type: " + enemyType);
-                break;
-        }
+        playerEyeLevelTransform = eyeTransform;
+        this.eyeDistance = eyeDistance;
+        this.viewRadius = viewRadius;
     }
 
     void Update()

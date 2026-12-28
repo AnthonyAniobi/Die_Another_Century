@@ -4416,6 +4416,7 @@ GameObject:
   - component: {fileID: 3529898823399559106}
   - component: {fileID: 8281269583950293092}
   - component: {fileID: 6192738318383345939}
+  - component: {fileID: 6059156441692459665}
   - component: {fileID: 3719935463848643079}
   - component: {fileID: 4290458143484777080}
   - component: {fileID: 6028630222949061887}
@@ -4551,6 +4552,25 @@ MonoBehaviour:
   viewRadius: 1
   canSeePlayer: 0
   canAttackPlayer: 0
+--- !u!114 &6059156441692459665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5459922108238694513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed7770239d9a04685b295e98106d8b85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BanditNPC
+  enemyType: 0
+  bruteObject: {fileID: 1468635510170932700}
+  ninjaObject: {fileID: 8807480822298059120}
+  bruteAvatar: {fileID: 9000000, guid: bbc9064278e7b4977a686dce68b7bea2, type: 3}
+  ninjaAvatar: {fileID: 9000000, guid: cd8ba20c6568b4b90b5fc9be9d1b37eb, type: 3}
+  bruteEyeLevelTransform: {fileID: 6926440887734835467}
+  ninjaEyeLevelTransform: {fileID: 4627410605655722055}
 --- !u!114 &3719935463848643079
 MonoBehaviour:
   m_ObjectHideFlags: 0
