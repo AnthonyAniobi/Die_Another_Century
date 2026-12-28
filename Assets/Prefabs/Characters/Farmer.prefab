@@ -5468,6 +5468,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7446038428517646962}
   - component: {fileID: 4690959136880510946}
+  - component: {fileID: 2469211915685754719}
   m_Layer: 0
   m_Name: Farmer
   m_TagString: Untagged
@@ -5518,6 +5519,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2469211915685754719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9036735507186009628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0341a7166ba3746fab7c08e4b708bc6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FarmerNPC
+  hat: {fileID: 6780606190427059153}
+  pitchfork: {fileID: 8907816550994220710}
+  canvas: {fileID: 2230180057397661536}
+  isHatVisible: 1
+  isPitchforkVisible: 1
 --- !u!1 &9135928639809208821
 GameObject:
   m_ObjectHideFlags: 0

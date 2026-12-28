@@ -15,6 +15,16 @@ public class FarmerNPC : MonoBehaviour
         UpdateAppearance();
     }
 
+    void Update()
+    {
+        // Make the canvas face the camera
+        if (canvas != null && Camera.main != null)
+        {
+            canvas.transform.LookAt(Camera.main.transform);
+            canvas.transform.Rotate(0, 180, 0); // Rotate to face the camera correctly
+        }
+    }
+
     void Initialize(bool hatVisible, bool pitchforkVisible)
     {
         isHatVisible = hatVisible;
