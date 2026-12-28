@@ -3,33 +3,24 @@ using UnityEngine;
 public class HummanoidNpcMoveController : MonoBehaviour
 {
     [Header("Hummanoid NPC Move Controller")]
-    [Tooltip("Move speed of the character in m/s")]
-    public float MoveSpeed = 2.0f;
+    private float MoveSpeed = 2.0f;
 
-    [Tooltip("Sprint speed of the character in m/s")]
-    public float SprintSpeed = 5.335f;
+    private float SprintSpeed = 5.335f;
 
-    [Tooltip("How fast the character turns to face movement direction")]
-    [Range(0.0f, 0.3f)]
-    public float RotationSmoothTime = 0.12f;
+    private float RotationSmoothTime = 0.12f;
 
-    [Tooltip("Acceleration and deceleration")]
-    public float SpeedChangeRate = 10.0f;
+    private float SpeedChangeRate = 10.0f;
 
     public AudioClip LandingAudioClip;
     public AudioClip[] FootstepAudioClips;
     [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
 
-    [Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
-    public float Gravity = -15.0f;
+    private float Gravity = -15.0f;
 
     
-    [Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
-    public float FallTimeout = 0.15f;
+    private float FallTimeout = 0.15f;
 
-    [Header("Player Grounded")]
-    [Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
-    public bool Grounded = true;
+    private bool Grounded = true;
 
     // player
     private float _speed;
@@ -52,13 +43,30 @@ public class HummanoidNpcMoveController : MonoBehaviour
     private bool _hasAnimator;
     private NpcController _npcController;
 
-    private void Start()
+    public void Initialize(
+        float moveSpeed = 2.0f,
+        float sprintSpeed = 5.335f,
+        float rotationSmoothTime = 0.12f,
+        float speedChangeRate = 10.0f,
+        float fallTimeout = 0.15f,
+        AudioClip landingAudioClip = null,
+        AudioClip[] footstepAudioClips = null,
+        float footstepAudioVolume = 0.5f
+    )
     {
         _hasAnimator = TryGetComponent(out _animator);
         _controller = GetComponent<CharacterController>();
         _npcController = GetComponent<NpcController>();
         AssignAnimationIDs();
         _fallTimeoutDelta = FallTimeout;
+        LandingAudioClip = landingAudioClip;
+        FootstepAudioClips = footstepAudioClips;
+        FootstepAudioVolume = footstepAudioVolume;
+    }
+
+    private void Start()
+    {
+        Initialize();
     }
 
     private void Update()

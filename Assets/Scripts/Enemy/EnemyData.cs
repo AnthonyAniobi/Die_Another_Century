@@ -8,7 +8,9 @@ public class EnemyData
 public enum EnemyTypeEnum
 {
     Brute = 0,
-    Ninja = 1
+    Ninja = 1,
+    wolf = 2,
+    crocodile = 3
 }
 
 
@@ -22,6 +24,10 @@ public static class EnemyTypeExtensions
                 return 5; // Brute has more health
             case EnemyTypeEnum.Ninja:
                 return 3; // Ninja has less health
+            case EnemyTypeEnum.wolf:
+                return 4; // Wolf has moderate health
+            case EnemyTypeEnum.crocodile:
+                return 6; // Crocodile has the most health
             default:
                 return 1; // Default health for unknown types
         }
@@ -35,6 +41,10 @@ public static class EnemyTypeExtensions
                 return 2f; // Brute is slower
             case EnemyTypeEnum.Ninja:
                 return 4f; // Ninja is faster
+            case EnemyTypeEnum.wolf:
+                return 3f; // Wolf is moderately fast
+            case EnemyTypeEnum.crocodile:
+                return 2.5f; // Crocodile is slightly slower than the Ninja
             default:
                 return 1f; // Default speed for unknown types
         }
@@ -48,6 +58,10 @@ public static class EnemyTypeExtensions
                 return 4f; // Brute has a longer attack delay
             case EnemyTypeEnum.Ninja:
                 return 1.2f; // Ninja has a shorter attack delay
+            case EnemyTypeEnum.wolf:
+                return 2f; // Wolf has a moderate attack delay
+            case EnemyTypeEnum.crocodile:
+                return 3f; // Crocodile has a longer attack delay
             default:
                 return 1f; // Default attack delay for unknown types
         }

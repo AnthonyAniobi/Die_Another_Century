@@ -2,19 +2,31 @@ using UnityEngine;
 
 public class VictimNpcController : NpcController
 {
-    [SerializeField] private float playerDiscoveryDistance = 2.0f; // The range at which the NPC will detect the player
-    [SerializeField] private float npcRunDistance = 1.5f; // The distance from the player at which the NPC will start running towards the player
+    private float npcRunDistance = 1.5f; // The distance from the player at which the NPC will start running towards the player
     
-    [SerializeField] private float npcLaggingDistance = 0.2f; // The distance the NPC will lag behind the player when following
-    [SerializeField] private float npcLostDistance = 5.0f; // The distance at which the NPC will stop following the player
+    private float npcLaggingDistance = 0.2f; // The distance the NPC will lag behind the player when following
+    private float npcLostDistance = 5.0f; // The distance at which the NPC will stop following the player
     
     bool isRescuing = false;
     bool isRescued = false;
     // internal variables
-    internal NpcStateEnum npcState = NpcStateEnum.InCaptivity; // The current state of the NPC
-    
+    internal NpcStateEnum npcState = NpcStateEnum.NotStarted; // The current state of the NPC
+    internal NpcMissionEnum npcMission = NpcMissionEnum.Rescue; // The current mission of the NPC
     
     private Transform playerTransform;
+
+    public void Initialize(
+        NpcMissionEnum npcMission = NpcMissionEnum.Rescue,
+        float npcRunDistance = 1.5f,
+        float npcLaggingDistance = 0.2f,
+        float npcLostDistance = 5.0f
+    )
+    {
+        this.npcMission = npcMission;
+        this.npcRunDistance = npcRunDistance;
+        this.npcLaggingDistance = npcLaggingDistance;
+        this.npcLostDistance = npcLostDistance;
+    }
 
     void Update()
     {
@@ -22,7 +34,12 @@ public class VictimNpcController : NpcController
         {
             return; // No player to follow
         }
-        if(IsPlayerInCloseRange())
+        if(npcMission != NpcMissionEnum.Rescue && npcMission != NpcMissionEnum.Escort)
+        {
+            return; // NPC is not on a rescue or escort mission so it doesn't need to follow
+        }
+        // if npc has seen the player and the player has accepted the mission
+        if(IsPlayerInCloseRange() && npcState.MissionInProgress())
         {
             StopMoving();
             npcState = NpcStateEnum.Rescuing;
@@ -50,8 +67,19 @@ public class VictimNpcController : NpcController
     
     public override void SetPlayerTransform(Transform player)
     {
-        playerTransform = player;
-        npcState = NpcStateEnum.Rescuing;
+        if(npcState == NpcStateEnum.NotStarted)
+        {
+            // if the npc mission has not started yet start negotiating
+            // also check if the player has an active mission with a different npc, 
+            // if so then the npc will not start negotiating
+            npcState = NpcStateEnum.Negotiating;
+        }else if(npcState == NpcStateEnum.Negotiating && playerMissionNpc == this)
+        {
+            // if the npc is negotiating and the player has accepted the mission then start the mission
+            npcState = NpcStateEnum.Started;
+            playerTransform = player;
+            npcState = NpcStateEnum.Started;
+        }
     }
 
     private bool IsPlayerInCloseRange()
