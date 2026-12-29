@@ -5804,8 +5804,8 @@ MonoBehaviour:
   moveSpeed: 2
   sprintSpeed: 5.335
   npcMissionEnum: 0
-  isHatVisible: 1
-  isPitchforkVisible: 1
+  isHatVisible: 0
+  isPitchforkVisible: 0
 --- !u!143 &3624003704729552893
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5824,13 +5824,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1.61
+  m_Height: 1.64
   m_Radius: 0.17
   m_SlopeLimit: 45
   m_StepOffset: 0.3
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.01
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.84, z: 0}
 --- !u!114 &7926383704591453751
 MonoBehaviour:
   m_ObjectHideFlags: 0

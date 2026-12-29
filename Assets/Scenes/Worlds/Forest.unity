@@ -10756,29 +10756,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2469211915685754719, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
-      propertyPath: isHatVisible
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2469211915685754719, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
-      propertyPath: isPitchforkVisible
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3624003704729552893, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
-      propertyPath: m_Height
-      value: 1.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 3624003704729552893, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
-      propertyPath: m_Center.y
-      value: 0.82
-      objectReference: {fileID: 0}
     - target: {fileID: 7446038428517646962, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 191.68
       objectReference: {fileID: 0}
     - target: {fileID: 7446038428517646962, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1413114
+      value: 1.317
       objectReference: {fileID: 0}
     - target: {fileID: 7446038428517646962, guid: 1fd91ec404913423f95a93058dd2c7fd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17870,6 +17854,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 185862706}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1795418307
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 243.24268
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 198.72632
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 2435445987432774498, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7955055650402390870, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
+      propertyPath: m_Name
+      value: Woman
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35e01ee175edf4ac7b97ba5e56a745c1, type: 3}
 --- !u!4 &1806298518 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4243724423293762, guid: c07f24e35f07ce74ba43afa35d48adf7, type: 3}
@@ -23378,3 +23419,4 @@ SceneRoots:
   - {fileID: 1498107354}
   - {fileID: 302810504}
   - {fileID: 1097343227}
+  - {fileID: 1795418307}
