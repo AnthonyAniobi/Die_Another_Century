@@ -24,4 +24,13 @@ public class DeadlyAnimalNPC : MonoBehaviour
     {
         Initialize();
     }
+
+    public void ToggleMapIcon(bool isVisible)
+    {
+        AnimalNpcMoveController moveController = GetComponent<AnimalNpcMoveController>();
+        if (moveController != null)
+        {
+            moveController.NpcController.ToggleMapIcon(isVisible);
+        }
+    }
 }

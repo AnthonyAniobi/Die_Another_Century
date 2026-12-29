@@ -10,6 +10,7 @@ public abstract class NpcController : MonoBehaviour
     public abstract void NpcDies();
 
     public Animator animator;
+    public GameObject mapIcon;
 
     void Awake()
     {
@@ -23,5 +24,13 @@ public abstract class NpcController : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         Destroy(gameObject);
+    }
+
+    public void ToggleMapIcon(bool isVisible)
+    {
+        if (mapIcon != null)
+        {
+            mapIcon.SetActive(isVisible);
+        }
     }
 }

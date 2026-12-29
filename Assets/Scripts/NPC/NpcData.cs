@@ -7,8 +7,13 @@ public class NpcData
 
 public enum NpcTypeEnum
 {
-    Worker,
-    Woman,
+    MordernWorker,
+    MordernWoman,
+    Farmer,
+    Bandit,
+    Chicken,
+    Cow,
+    
 }
 
 public enum NpcMissionEnum

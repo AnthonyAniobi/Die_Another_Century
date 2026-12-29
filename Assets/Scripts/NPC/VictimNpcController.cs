@@ -134,6 +134,8 @@ public class VictimNpcController : NpcController
         RemoveNpcAfterDeath(dieDelay);
     }
 
+    
+
     private bool IsPlayerInCloseRange()
     {
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);

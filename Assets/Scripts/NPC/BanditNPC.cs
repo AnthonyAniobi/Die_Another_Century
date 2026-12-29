@@ -69,6 +69,15 @@ public class BanditNPC : MonoBehaviour
         }
     }
 
+    public void ToggleMapIcon(bool isVisible)
+    {
+        HummanoidNpcMoveController moveController = GetComponent<HummanoidNpcMoveController>();
+        if (moveController != null)
+        {
+            moveController.NpcController.ToggleMapIcon(isVisible);
+        }
+    }
+
     
 
     private float eyeDistance = 30f; // Distance the enemy can see

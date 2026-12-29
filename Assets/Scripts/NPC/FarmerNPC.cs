@@ -58,5 +58,13 @@ public class FarmerNPC : MonoBehaviour
         pitchfork.SetActive(isPitchforkVisible);
     }
 
+    public void ToggleMapIcon(bool isVisible)
+    {
+        HummanoidNpcMoveController moveController = GetComponent<HummanoidNpcMoveController>();
+        if (moveController != null)
+        {
+            moveController.NpcController.ToggleMapIcon(isVisible);
+        }
+    }
     
 }

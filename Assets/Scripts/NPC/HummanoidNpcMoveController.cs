@@ -42,6 +42,7 @@ public class HummanoidNpcMoveController : MonoBehaviour
     private CharacterController _controller;
     private bool _hasAnimator;
     private NpcController _npcController;
+    public NpcController NpcController => _npcController;
 
     public void Initialize(
         float moveSpeed = 2.0f,

@@ -2362,8 +2362,6 @@ MonoBehaviour:
   moveSpeed: 2
   sprintSpeed: 5.335
   npcMissionEnum: 0
-  isHatVisible: 1
-  isPitchforkVisible: 1
 --- !u!114 &8887611210972388432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2376,7 +2374,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a3a90343787a475bbe235b6203e61cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VictimNpcController
-  animator: {fileID: 0}
+  animator: {fileID: 606632416466401999}
+  mapIcon: {fileID: 4059367491915101053}
 --- !u!114 &4804665787500729984
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5873,6 +5873,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VictimNpcController
   animator: {fileID: 4690959136880510946}
+  mapIcon: {fileID: 8251261280921217388}
 --- !u!1 &9135928639809208821
 GameObject:
   m_ObjectHideFlags: 0
