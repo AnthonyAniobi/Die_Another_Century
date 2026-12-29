@@ -30,7 +30,9 @@ public class FarmerNPC : MonoBehaviour
         UpdateAppearance();
         GetComponent<HummanoidNpcMoveController>().Initialize(
             moveSpeed: moveSpeed,
-            sprintSpeed: sprintSpeed
+            sprintSpeed: sprintSpeed,
+            landingAudioClip: GlobalDataManager.Instance.playerLandingClip,
+            footstepAudioClips: GlobalDataManager.Instance.playerFootstepClips
         );
         GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
     }
