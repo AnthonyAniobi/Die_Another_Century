@@ -26,12 +26,18 @@ public class FarmerNPC : MonoBehaviour
         isHatVisible = hatVisible;
         isPitchforkVisible = pitchforkVisible;
         npcMissionEnum = mission;
+        canvas.worldCamera = Camera.main;
+        UpdateAppearance();
+        GetComponent<HummanoidNpcMoveController>().Initialize(
+            moveSpeed: moveSpeed,
+            sprintSpeed: sprintSpeed
+        );
+        GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
     }
 
     void Start()
     {
-        canvas.worldCamera = Camera.main;
-        UpdateAppearance();
+        Initialize(isHatVisible, isPitchforkVisible, npcMissionEnum);
     }
 
     void Update()
@@ -43,12 +49,6 @@ public class FarmerNPC : MonoBehaviour
         }
     }
 
-    void Initialize(bool hatVisible, bool pitchforkVisible)
-    {
-        isHatVisible = hatVisible;
-        isPitchforkVisible = pitchforkVisible;
-        UpdateAppearance();
-    }
 
     private void UpdateAppearance()
     {
