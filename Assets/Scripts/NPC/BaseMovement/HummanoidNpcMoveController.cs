@@ -11,12 +11,11 @@ public class HummanoidNpcMoveController : MonoBehaviour
 
     private float SpeedChangeRate = 10.0f;
 
-    public AudioClip LandingAudioClip;
-    public AudioClip[] FootstepAudioClips;
-    [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
+    private AudioClip LandingAudioClip;
+    private AudioClip[] FootstepAudioClips;
+    private float FootstepAudioVolume = 0.5f;
 
     private float Gravity = -15.0f;
-
     
     private float FallTimeout = 0.15f;
 

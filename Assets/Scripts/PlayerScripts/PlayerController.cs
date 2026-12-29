@@ -5,23 +5,17 @@ using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Player")]
-    [Tooltip("Move speed of the character in m/s")]
-    public float MoveSpeed = 2.0f;
+    private float MoveSpeed = 2.0f;
 
-    [Tooltip("Sprint speed of the character in m/s")]
-    public float SprintSpeed = 5.335f;
+    private float SprintSpeed = 5.335f;
 
-    [Tooltip("How fast the character turns to face movement direction")]
-    [Range(0.0f, 0.3f)]
-    public float RotationSmoothTime = 0.12f;
+    private float RotationSmoothTime = 0.12f;
 
-    [Tooltip("Acceleration and deceleration")]
-    public float SpeedChangeRate = 10.0f;
+    private float SpeedChangeRate = 10.0f;
 
-    public AudioClip LandingAudioClip;
-    public AudioClip[] FootstepAudioClips;
-    [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
+    private AudioClip LandingAudioClip;
+    private AudioClip[] FootstepAudioClips;
+    private float FootstepAudioVolume = 0.5f;
 
     [Space(10)]
     [Tooltip("The height the player can jump")]
@@ -96,6 +90,9 @@ public class PlayerController : MonoBehaviour
 
     private bool _hasAnimator;
 
+    private NpcController _npcController;
+    public NpcController NpcController => _npcController;
+
     private bool IsCurrentDeviceMouse
     {
         get
@@ -104,6 +101,37 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    public void Initialize(
+        float moveSpeed = 2.0f,
+        float sprintSpeed = 5.335f,
+        float rotationSmoothTime = 0.12f,
+        float speedChangeRate = 10.0f,
+        float fallTimeout = 0.15f,
+        AudioClip landingAudioClip = null,
+        AudioClip[] footstepAudioClips = null,
+        float footstepAudioVolume = 0.5f
+    )
+    {
+        MoveSpeed = moveSpeed;
+        SprintSpeed = sprintSpeed;
+        RotationSmoothTime = rotationSmoothTime;
+        SpeedChangeRate = speedChangeRate;
+        FallTimeout = fallTimeout;
+        LandingAudioClip = landingAudioClip;
+        FootstepAudioClips = footstepAudioClips;
+        FootstepAudioVolume = footstepAudioVolume;
+        //
+        _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
+        
+        _hasAnimator = TryGetComponent(out _animator);
+        _controller = GetComponent<CharacterController>();
+        AssignAnimationIDs();
+
+        // reset our timeouts on start
+        _jumpTimeoutDelta = JumpTimeout;
+        _fallTimeoutDelta = FallTimeout;
+    }
 
     private void Awake()
     {
@@ -116,15 +144,7 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
-        
-        _hasAnimator = TryGetComponent(out _animator);
-        _controller = GetComponent<CharacterController>();
-        AssignAnimationIDs();
-
-        // reset our timeouts on start
-        _jumpTimeoutDelta = JumpTimeout;
-        _fallTimeoutDelta = FallTimeout;
+        Initialize();
     }
 
     private void Update()
