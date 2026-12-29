@@ -13,7 +13,7 @@ public enum NpcTypeEnum
     Bandit,
     Chicken,
     Cow,
-    
+    Rabbit   
 }
 
 public enum NpcMissionEnum

@@ -1,13 +1,22 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HealthController : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 3; // maximum health of the enemy
-    [SerializeField] private HealthType healthType; // type of health (Enemy, NPC, player)
-    private Animator animator;
-    [SerializeField] private int currentHealth; 
-    private bool isDead;
+    [Header("Health UI Elements")]
+    [SerializeField] private Slider healthBarSlider;
+    [SerializeField] private TextMeshProUGUI healthText;
+    [SerializeField] private Image healthBarFillImage;
+    [SerializeField] private Canvas floatingHealthCanvas; // Canvas for floating health UI 
 
+    //
+    private int maxHealth = 3; // maximum health of the enemy
+    private HealthType healthType = HealthType.Enemy; // type of health (Enemy, NPC, player)
+    private Animator animator;
+    private int currentHealth;
+    private bool isDead = false;
+    
     public enum HealthType
     {
         Enemy,
@@ -15,12 +24,32 @@ public class HealthController : MonoBehaviour
         player,
     }
 
+    public void Initialize(int maxHealth, HealthType healthType)
+    {
+        this.maxHealth = maxHealth;
+        this.healthType = healthType;
+        currentHealth = maxHealth;
+        animator = GetComponent<Animator>();
+        if(floatingHealthCanvas != null)
+        {
+            floatingHealthCanvas.worldCamera = Camera.main; // Assign the main camera to the canvas
+            floatingHealthCanvas.enabled = true; // Enable the canvas
+        }
+    }
+
     void Start()
     {
-        currentHealth = maxHealth;
-        
-        animator = GetComponent<Animator>();
-        
+        Initialize(maxHealth, healthType);
+    }
+
+    void Update()
+    {
+        if (floatingHealthCanvas != null)
+        {
+            // Make the floating health UI face the camera
+            floatingHealthCanvas.transform.LookAt(Camera.main.transform);
+            floatingHealthCanvas.transform.Rotate(0, 180, 0); // Rotate 180 degrees to face the camera correctly
+        }
     }
 
     void OnTriggerEnter(Collider other)
@@ -42,41 +71,19 @@ public class HealthController : MonoBehaviour
         }
         currentHealth -= damage;
 
-        if(healthType == HealthType.Enemy)
-        {
-            GetComponentInParent<EnemyController>().EnemyHit(hitDirection);
-        }
-        else if(healthType == HealthType.NPC)
-        {
-            animator.SetTrigger("HIT");
-        }
-        else if(healthType == HealthType.player)
-        {
-            animator.SetTrigger("HIT");
-        }
+        
         if (currentHealth <= 0)
         {
             Die();
+        }
+        else
+        {
+            GetComponent<NpcController>().SetHurtAnimation();
         }
     }
 
     void Die()
     {
-        isDead = true;
-        animator.SetBool("DIE", true);
-        Debug.Log($"{healthType} has died!");
-        Destroy(gameObject);
-        // if(healthType == HealthType.NPC)
-        // {
-        //     GameLevelManager.instance.EndGame(false, "The civilian was killed!");
-        // }else if(healthType == HealthType.player)
-        // {
-        //     GameLevelManager.instance.EndGame(false, "You were killed!");
-        // }else if(healthType == HealthType.Enemy)
-        // {
-        //     // GameLevelManager.instance.UpdateEnemyCount();
-        // }
+        GetComponent<NpcController>().NpcDies();
     }
-
-
 }

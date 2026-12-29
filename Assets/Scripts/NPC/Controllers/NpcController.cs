@@ -4,19 +4,26 @@ public abstract class NpcController : MonoBehaviour
 {
     internal Vector2 move = Vector2.zero;
     internal bool sprinting = false;
+    public Animator animator;
+    public GameObject mapIcon;
 
     public abstract void SetPlayerTransform(Transform player);
 
     public abstract void NpcDies();
-
-    public Animator animator;
-    public GameObject mapIcon;
-
+    
     void Awake()
     {
         if (animator == null)
         {
             animator = GetComponent<Animator>();
+        }
+    }
+
+    public void SetHurtAnimation()
+    {
+        if (animator != null)
+        {
+            animator.SetTrigger("Hurt");
         }
     }
 
