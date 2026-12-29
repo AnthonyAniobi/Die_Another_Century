@@ -5,6 +5,7 @@ public class Forest_World : MonoBehaviour
     public GameObject cattleFence;
     public GameObject chickenFence;
     public GameObject farmFence;
+    public GameObject rabbitFence;
     public GameObject woodTownFence;
     public GameObject brickTownFence;
     public GameObject windmillPlain;

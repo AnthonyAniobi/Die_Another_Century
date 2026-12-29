@@ -12,17 +12,10 @@ public class WomanNPC : MonoBehaviour
     [SerializeField] private NpcMissionEnum npcMissionEnum;
 
 
-    public bool isHatVisible = true;
-    public bool isPitchforkVisible = true;
-
     public void Initialize(
-        bool hatVisible = true,
-        bool pitchforkVisible = true,
         NpcMissionEnum mission = NpcMissionEnum.Request
     )
     {
-        isHatVisible = hatVisible;
-        isPitchforkVisible = pitchforkVisible;
         npcMissionEnum = mission;
         canvas.worldCamera = Camera.main;
         GetComponent<HummanoidNpcMoveController>().Initialize(
@@ -36,7 +29,7 @@ public class WomanNPC : MonoBehaviour
 
     void Start()
     {
-        Initialize(isHatVisible, isPitchforkVisible, npcMissionEnum);
+        Initialize(npcMissionEnum);
     }
 
     void Update()

@@ -2268,6 +2268,7 @@ GameObject:
   - component: {fileID: 2435445987432774498}
   - component: {fileID: 606632416466401999}
   - component: {fileID: 8886615662886872231}
+  - component: {fileID: 2403685370895681614}
   - component: {fileID: 8887611210972388432}
   - component: {fileID: 4804665787500729984}
   - component: {fileID: 6074652766677717029}
@@ -2344,6 +2345,25 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.97, z: 0}
+--- !u!114 &2403685370895681614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7955055650402390870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db8621af140234c61b02e6a98d2b5d5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WomanNPC
+  canvas: {fileID: 4516456516115288416}
+  eyeTransform: {fileID: 9025369139051146603}
+  moveSpeed: 2
+  sprintSpeed: 5.335
+  npcMissionEnum: 0
+  isHatVisible: 1
+  isPitchforkVisible: 1
 --- !u!114 &8887611210972388432
 MonoBehaviour:
   m_ObjectHideFlags: 0
