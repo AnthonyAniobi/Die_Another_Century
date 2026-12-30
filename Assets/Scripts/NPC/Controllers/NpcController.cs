@@ -3,7 +3,9 @@ using UnityEngine;
 public abstract class NpcController : MonoBehaviour
 {
     internal Vector2 move = Vector2.zero;
+    internal Vector2 look = Vector2.zero;
     internal bool sprinting = false;
+    internal bool jump = false;
     public Animator animator;
     public GameObject mapIcon;
 

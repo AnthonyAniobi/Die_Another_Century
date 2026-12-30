@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
-public class PlayerType : MonoBehaviour
+public class PlayerManager : MonoBehaviour
 {
     [Header("Player Type")]
     public PlayerTypeEnum playerType;
@@ -15,13 +15,6 @@ public class PlayerType : MonoBehaviour
     public GameObject warSoldier;
     public GameObject gasMaskSoldier;
     public GameObject futuristicTrooper;
-
-    [Header("Avatars")]
-    public Avatar swatAvatar;
-    public Avatar specialForcesAvatar;
-    public Avatar warSoldierAvatar;
-    public Avatar gasMaskSoldierAvatar;
-    public Avatar futuristicTrooperAvatar;
     
     [Header("Player Type Data")]
     public TextMeshProUGUI playerNameText;
@@ -40,7 +33,7 @@ public class PlayerType : MonoBehaviour
     {
         playerType = type;
         ActivatePlayerType(type);
-        animator.avatar = GetAvatarForPlayerType(type);
+        animator.avatar = GlobalDataManager.Instance.GetAvatarForPlayerType(type);
         sprite = GlobalDataManager.Instance.GetPlayerSprite(type);
         playerName = type.GetDisplayName();
         playerNameText.text = playerName;
@@ -86,26 +79,6 @@ public class PlayerType : MonoBehaviour
             default:
                 Debug.LogError("Unknown player type: " + type);
                 break;
-        }
-    }
-
-    Avatar GetAvatarForPlayerType(PlayerTypeEnum type)
-    {
-        switch (type)
-        {
-            case PlayerTypeEnum.Swat:
-                return swatAvatar;
-            case PlayerTypeEnum.SpecialForces:
-                return specialForcesAvatar;
-            case PlayerTypeEnum.WarSoldier:
-                return warSoldierAvatar;
-            case PlayerTypeEnum.GasMaskSoldier:
-                return gasMaskSoldierAvatar;
-            case PlayerTypeEnum.FuturisticSoldier:
-                return futuristicTrooperAvatar;
-            default:
-                Debug.LogError("Unknown player type: " + type);
-                return null;
         }
     }
 }

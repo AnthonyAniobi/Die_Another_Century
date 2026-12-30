@@ -3927,14 +3927,15 @@ GameObject:
   - component: {fileID: 7738328198994984081}
   - component: {fileID: 5048551115691746043}
   - component: {fileID: 187308721724559356}
+  - component: {fileID: 4652836994225972610}
   - component: {fileID: 8870980555590372082}
-  - component: {fileID: 4211092560200259833}
-  - component: {fileID: 7186044679469753595}
+  - component: {fileID: 1543550642788258373}
+  - component: {fileID: 3364840261501747970}
   - component: {fileID: 3989997880855205612}
   - component: {fileID: 2850045482421444527}
-  - component: {fileID: 4652836994225972610}
-  - component: {fileID: 3364840261501747970}
+  - component: {fileID: 7186044679469753595}
   - component: {fileID: 4422377495810952700}
+  - component: {fileID: 8462204412700735755}
   m_Layer: 0
   m_Name: PlayerArmature
   m_TagString: Player
@@ -4011,6 +4012,29 @@ CharacterController:
   m_SkinWidth: 0.02
   m_MinMoveDistance: 0
   m_Center: {x: 0, y: 1.1, z: 0}
+--- !u!136 &4652836994225972610
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2294358955928755850}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.2804277
+  m_Height: 2.068712
+  m_Direction: 1
+  m_Center: {x: 0.010478735, y: 1.0601174, z: 0.07896638}
 --- !u!114 &8870980555590372082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4028,7 +4052,7 @@ MonoBehaviour:
     m_Bits: 0
   canPush: 0
   strength: 1.1
---- !u!114 &4211092560200259833
+--- !u!114 &1543550642788258373
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4037,23 +4061,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2294358955928755850}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d0ba592a606e4ab7b9d34e26b1dbaab, type: 3}
+  m_Script: {fileID: 11500000, guid: a5223bd2ff47f4a0b8187c9ca400e8a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerType
-  playerType: 3
-  swat: {fileID: 1506560378243837884}
-  specialForces: {fileID: 2490181782960701079}
-  warSoldier: {fileID: 4940596319520886046}
-  gasMaskSoldier: {fileID: 4839560522708529567}
-  futuristicTrooper: {fileID: 6907549508122189655}
-  swatAvatar: {fileID: 9000000, guid: 288aa93c8275940e596ee15392f81a62, type: 3}
-  specialForcesAvatar: {fileID: 9000000, guid: 786a1fc99c3c449beb2341bb0679873b, type: 3}
-  warSoldierAvatar: {fileID: 9000000, guid: 1107671c48854422393daf47a1bca750, type: 3}
-  gasMaskSoldierAvatar: {fileID: 9000000, guid: 711578244e9704db8b16ad5d17ed28d1, type: 3}
-  futuristicTrooperAvatar: {fileID: 9000000, guid: 639b6ce73b347e5429ac0526c9c29094, type: 3}
-  playerNameText: {fileID: 5352466344615102023}
-  image: {fileID: 5183150101913721518}
---- !u!114 &7186044679469753595
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+--- !u!114 &3364840261501747970
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4062,14 +4073,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2294358955928755850}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70f9455fca3ee4abb8b44e7dfe0dffaf, type: 3}
+  m_Script: {fileID: 11500000, guid: fb5d2dba34e6e4e00bb31bbd17fd71db, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAimController
-  thirdPersonCamera: {fileID: 434385465675601620}
-  firstPersonCamera: {fileID: 3158638614774667487}
-  aimImage: {fileID: 4812710259423903380}
-  AimImageSprite: {fileID: 21300000, guid: 070c0d82612764c99b74ab9e346787e9, type: 3}
-  selectImageSprite: {fileID: 21300000, guid: 84487d73ca4b791498332d8f6858417f, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  animator: {fileID: 5048551115691746043}
+  mapIcon: {fileID: 2303125315181710125}
 --- !u!114 &3989997880855205612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4107,30 +4115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAmmoManager
   AmmoIndicatorPrefab: {fileID: 7960053419711004411, guid: dad69c66e792341f694145c0f27c807f, type: 3}
   AmmoIndicatorRowParent: {fileID: 63977835044767499}
---- !u!136 &4652836994225972610
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2294358955928755850}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.2804277
-  m_Height: 2.068712
-  m_Direction: 1
-  m_Center: {x: 0.010478735, y: 1.0601174, z: 0.07896638}
---- !u!114 &3364840261501747970
+--- !u!114 &7186044679469753595
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4139,9 +4124,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2294358955928755850}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb5d2dba34e6e4e00bb31bbd17fd71db, type: 3}
+  m_Script: {fileID: 11500000, guid: 70f9455fca3ee4abb8b44e7dfe0dffaf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAimController
+  thirdPersonCamera: {fileID: 434385465675601620}
+  firstPersonCamera: {fileID: 3158638614774667487}
+  aimImage: {fileID: 4812710259423903380}
+  AimImageSprite: {fileID: 21300000, guid: 070c0d82612764c99b74ab9e346787e9, type: 3}
+  selectImageSprite: {fileID: 21300000, guid: 84487d73ca4b791498332d8f6858417f, type: 3}
 --- !u!114 &4422377495810952700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4158,6 +4148,21 @@ MonoBehaviour:
   healthText: {fileID: 8524876583069850476}
   healthBarFillImage: {fileID: 2015038219728822787}
   floatingHealthCanvas: {fileID: 0}
+--- !u!114 &8462204412700735755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2294358955928755850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e718c8d515fcf4027a76f202ee9842f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMissionAndMapController
+  mapCamera: {fileID: 1131759503766191127}
+  playerTransform: {fileID: 7738328198994984081}
+  missionText: {fileID: 2962795269537890323}
 --- !u!1 &2303125315181710125
 GameObject:
   m_ObjectHideFlags: 0
@@ -6901,7 +6906,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9002018075812675320}
-  - component: {fileID: 6597804153305741266}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -6929,21 +6933,6 @@ Transform:
   - {fileID: 6447378528449541196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6597804153305741266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4167102446416771426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e718c8d515fcf4027a76f202ee9842f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMissionAndMapController
-  mapCamera: {fileID: 1131759503766191127}
-  playerTransform: {fileID: 7738328198994984081}
-  missionText: {fileID: 2962795269537890323}
 --- !u!1 &4183262094941743428
 GameObject:
   m_ObjectHideFlags: 0

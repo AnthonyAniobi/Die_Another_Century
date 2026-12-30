@@ -109,6 +109,11 @@ MonoBehaviour:
   warSoldierPlayerSprite: {fileID: 21300000, guid: 60aca43a1bdb542128cb74671a88afda, type: 3}
   gasMaskSoldierPlayerSprite: {fileID: 21300000, guid: 8653a8fcab9b54a8fa049b10d261720d, type: 3}
   futuristicPlayerSprite: {fileID: 21300000, guid: 7417b733191e548d4bddd9f2b74e7032, type: 3}
+  swatAvatar: {fileID: 9000000, guid: 288aa93c8275940e596ee15392f81a62, type: 3}
+  specialForcesAvatar: {fileID: 9000000, guid: 786a1fc99c3c449beb2341bb0679873b, type: 3}
+  warSoldierAvatar: {fileID: 9000000, guid: 1107671c48854422393daf47a1bca750, type: 3}
+  gasMaskSoldierAvatar: {fileID: 9000000, guid: 711578244e9704db8b16ad5d17ed28d1, type: 3}
+  futuristicTrooperAvatar: {fileID: 9000000, guid: 639b6ce73b347e5429ac0526c9c29094, type: 3}
 --- !u!114 &1580382639824588556
 MonoBehaviour:
   m_ObjectHideFlags: 0
