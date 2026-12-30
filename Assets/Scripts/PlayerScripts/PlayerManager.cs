@@ -27,7 +27,7 @@ public class PlayerManager : MonoBehaviour
     void Awake()
     {
         animator = GetComponent<Animator>();
-        InitializePlayerType(playerType);
+        // InitializePlayerType(playerType);
     }
     public void InitializePlayerType(PlayerTypeEnum type)
     {
@@ -59,6 +59,18 @@ public class PlayerManager : MonoBehaviour
             playerType.GetHealth(),
             HealthTypeEnum.Player
             );
+        // initialize player movement controller
+        GetComponent<PlayerMoveController>().Initialize(
+            moveSpeed: playerType.GetWalkSpeed(),
+            sprintSpeed: playerType.GetSprintSpeed(),
+            rotationSmoothTime: playerType.GetRotationSmoothTime(),
+            speedChangeRate: playerType.GetSpeedChangeRate(),
+            fallTimeout: playerType.GetFallTimeout(),
+            landingAudioClip: playerType.GetLandingAudioClip(),
+            footstepAudioClips: playerType.GetFootstepAudioClips(),
+            footstepAudioVolume: playerType.GetFootstepAudioVolume(),
+            jumpHeight: playerType.GetJumpHeight()
+        );
     }
 
     void ActivatePlayerType(PlayerTypeEnum type)

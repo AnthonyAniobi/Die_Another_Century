@@ -91,6 +91,51 @@ namespace PlayerData
             }
         }
 
+        public static float GetWalkSpeed(this PlayerTypeEnum playerType)
+        {
+            return playerType.GetSpeed() * 0.4f;
+        }
+
+        public static float GetSprintSpeed(this PlayerTypeEnum playerType)
+        {
+            return playerType.GetSpeed();
+        }
+
+        public static float GetRotationSmoothTime(this PlayerTypeEnum playerType)
+        {
+            return 0.12f;
+        }
+
+        public static float GetSpeedChangeRate(this PlayerTypeEnum playerType)
+        {
+            return 10.0f;
+        }
+
+        public static float GetFallTimeout(this PlayerTypeEnum playerType)
+        {
+            return 0.15f;
+        }
+
+        public static AudioClip GetLandingAudioClip(this PlayerTypeEnum playerType)
+        {
+            return GlobalDataManager.Instance.playerLandingClip;
+        }
+
+        public static AudioClip[] GetFootstepAudioClips(this PlayerTypeEnum playerType)
+        {
+            return GlobalDataManager.Instance.playerFootstepClips;
+        }
+
+        public static float GetFootstepAudioVolume(this PlayerTypeEnum playerType)
+        {
+            return 0.5f;
+        }
+
+        public static float GetJumpHeight(this PlayerTypeEnum playerType)
+        {
+            return 1.2f;
+        }
+
         public static float GetResistance(this PlayerTypeEnum playerType)
         {
             switch (playerType)

@@ -24,7 +24,7 @@ public class WomanNPC : MonoBehaviour
             landingAudioClip: GlobalDataManager.Instance.playerLandingClip,
             footstepAudioClips: GlobalDataManager.Instance.playerFootstepClips
         );
-        GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
+        GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 2f);
     }
 
     void Start()

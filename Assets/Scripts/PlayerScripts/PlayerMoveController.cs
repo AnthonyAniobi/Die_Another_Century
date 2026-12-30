@@ -17,9 +17,7 @@ public class PlayerMoveController : MonoBehaviour
     private AudioClip[] FootstepAudioClips;
     private float FootstepAudioVolume = 0.5f;
 
-    [Space(10)]
-    [Tooltip("The height the player can jump")]
-    public float JumpHeight = 1.2f;
+    private float JumpHeight = 1.2f;
 
     [Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
     public float Gravity = -15.0f;
@@ -110,7 +108,8 @@ public class PlayerMoveController : MonoBehaviour
         float fallTimeout = 0.15f,
         AudioClip landingAudioClip = null,
         AudioClip[] footstepAudioClips = null,
-        float footstepAudioVolume = 0.5f
+        float footstepAudioVolume = 0.5f,
+        float jumpHeight = 1.2f
     )
     {
         _npcController = GetComponent<NpcController>();
@@ -122,6 +121,7 @@ public class PlayerMoveController : MonoBehaviour
         LandingAudioClip = landingAudioClip;
         FootstepAudioClips = footstepAudioClips;
         FootstepAudioVolume = footstepAudioVolume;
+        JumpHeight = jumpHeight;
         //
         _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
         

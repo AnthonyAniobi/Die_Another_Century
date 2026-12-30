@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class HummanoidNpcMoveController : MonoBehaviour
 {
-    [Header("Hummanoid NPC Move Controller")]
     private float MoveSpeed = 2.0f;
 
     private float SprintSpeed = 5.335f;
@@ -199,10 +198,10 @@ public class HummanoidNpcMoveController : MonoBehaviour
             else
             {
                 // update animator if using character
-                if (_hasAnimator)
-                {
-                    _animator.SetBool(_animIDFreeFall, true);
-                }
+                // if (_hasAnimator)
+                // {
+                //     _animator.SetBool(_animIDFreeFall, true);
+                // }
             }
         }
 
@@ -211,13 +210,6 @@ public class HummanoidNpcMoveController : MonoBehaviour
         {
             _verticalVelocity += Gravity * Time.deltaTime;
         }
-    }
-
-    private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
-    {
-        if (lfAngle < -360f) lfAngle += 360f;
-        if (lfAngle > 360f) lfAngle -= 360f;
-        return Mathf.Clamp(lfAngle, lfMin, lfMax);
     }
 
     private void OnFootstep(AnimationEvent animationEvent)
