@@ -20,6 +20,14 @@ public abstract class NpcController : MonoBehaviour
             animator = GetComponent<Animator>();
         }
     }
+    
+    void Start()
+    {
+        if (mapIcon != null)
+        {
+            mapIcon.SetActive(false);
+        }
+    }
 
     public void SetHurtAnimation()
     {

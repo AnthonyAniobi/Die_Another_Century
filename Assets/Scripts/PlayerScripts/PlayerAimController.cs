@@ -24,15 +24,19 @@ public class PlayerAimController : MonoBehaviour
     // when in mission and following a target use map arrow, otherwise use map circle
     private bool isFollowingTarget = false;
 
-    void Start()
+    public void Initialize()
     {
         SetCameraPriorities();
-        
         // Ensure the aim image is initially inactive
         if (aimImage != null)
         {
             aimImage.gameObject.SetActive(false);
         }
+    }
+
+    void Start()
+    {
+        Initialize();
     }
 
     void Update()

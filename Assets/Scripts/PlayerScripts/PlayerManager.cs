@@ -29,7 +29,7 @@ public class PlayerManager : MonoBehaviour
         animator = GetComponent<Animator>();
         // InitializePlayerType(playerType);
     }
-    public void InitializePlayerType(PlayerTypeEnum type)
+    public void Initialize(PlayerTypeEnum type)
     {
         playerType = type;
         ActivatePlayerType(type);
@@ -71,6 +71,12 @@ public class PlayerManager : MonoBehaviour
             footstepAudioVolume: playerType.GetFootstepAudioVolume(),
             jumpHeight: playerType.GetJumpHeight()
         );
+        // initialize player controller
+        GetComponent<PlayerController>().Initialize(
+            dieDelay: 3f
+        );
+        // initialize player aim controller
+        GetComponent<PlayerAimController>().Initialize();
     }
 
     void ActivatePlayerType(PlayerTypeEnum type)

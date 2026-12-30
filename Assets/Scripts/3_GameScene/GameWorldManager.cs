@@ -3,13 +3,16 @@ using UnityEngine;
 public class GameWorldManager : MonoBehaviour
 {
     [Header("Game World Settings")]
-    
     public Vector3 playerSpawnPosition;
 
+    [Header("Pop-Up Message Settings")]
+    [SerializeField] private GameObject popUpParent;
     //
     internal GameObject playerInstance;
     internal MissionData currentMissionData;
     internal int currentMissionChapterIndex = 0;
+    public MissionData previewMission;
+
 
     public MissionChapter currentChapter
     {
@@ -54,7 +57,7 @@ public class GameWorldManager : MonoBehaviour
             return;
         }
 
-        playerManager.InitializePlayerType(GameManager.Instance.selectedPlayerType);
+        playerManager.Initialize(GameManager.Instance.selectedPlayerType);
     }
 
     public void ShowPopUpMessage(string message)
