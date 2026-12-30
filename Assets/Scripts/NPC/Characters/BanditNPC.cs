@@ -22,7 +22,7 @@ public class BanditNPC : MonoBehaviour
         SetAvatar();
         SetActiveEnemyObject();
         GetComponent<EnemyController>().Initialize(true);
-        GetComponent<EnemyHealth>().Initialize(enemyType.GetMaxHealth());
+        GetComponent<HealthController>().Initialize(enemyType.GetMaxHealth(), HealthTypeEnum.Enemy);
         GetComponent<NpcLookout>().Initialize(
             enemyType == EnemyTypeEnum.Brute ? bruteEyeLevelTransform : ninjaEyeLevelTransform,
             eyeDistance, // eyeDistance

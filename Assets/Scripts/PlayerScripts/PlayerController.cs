@@ -4,6 +4,9 @@ public class PlayerController : NpcController
 {
     public bool isPlayerDead = false;
     private float DieDelay = 3f;
+
+    public bool canControlPlayer = true; // Flag to control player input
+
     public void Initialize(
         float dieDelay = 3f
     )
@@ -14,6 +17,10 @@ public class PlayerController : NpcController
     private void Update()
     {
         if(isPlayerDead)
+        {
+            return;
+        }
+        if (!canControlPlayer)
         {
             return;
         }

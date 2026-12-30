@@ -1286,7 +1286,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4197689464864961150}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 9075242304092458488}
+        m_TargetAssemblyTypeName: GameWorldManager, Assembly-CSharp
+        m_MethodName: PauseResume
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4679162086016752013
 GameObject:
   m_ObjectHideFlags: 0
@@ -1619,6 +1631,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameWorldManager
   playerSpawnPosition: {x: 168.2751, y: 2.245734, z: 151.0291}
   pauseMenuUI: {fileID: 4679162086016752013}
+  volumeSlider: {fileID: 1516100235753627795}
   popUpParent: {fileID: 2121293921527194070}
 --- !u!1 &7486080971785456540
 GameObject:

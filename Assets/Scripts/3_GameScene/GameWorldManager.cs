@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameWorldManager : MonoBehaviour
 {
@@ -7,11 +8,13 @@ public class GameWorldManager : MonoBehaviour
     
     [Header("Pause Menu Settings")]
     [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private Slider volumeSlider;
 
     [Header("Pop-Up Message Settings")]
     [SerializeField] private GameObject popUpParent;
     //
     internal GameObject playerInstance;
+    internal PlayerManager playerManager;
     internal MissionData currentMissionData;
     internal int currentMissionChapterIndex = 0;
     public MissionData previewMission;
@@ -41,6 +44,8 @@ public class GameWorldManager : MonoBehaviour
         InitializePlayer(playerSpawnPosition);
         CustomInput.Instance.HideCursor();
         pauseMenuUI.SetActive(false);
+        volumeSlider.value = BackgroundMusic.Instance.Volume; // Set the slider to the current volume
+        volumeSlider.onValueChanged.AddListener(delegate { BackgroundMusic.Instance.Volume = volumeSlider.value; });
     }
 
     void Update()
@@ -60,6 +65,7 @@ public class GameWorldManager : MonoBehaviour
             Quaternion.identity
         );
         PlayerManager playerManager = playerInstance.GetComponentInChildren<PlayerManager>(true);
+        this.playerManager = playerManager;
         if (playerManager == null)
         {
             Debug.LogError("GameWorldManager: the instantiated player prefab has no PlayerType component.");
@@ -80,10 +86,20 @@ public class GameWorldManager : MonoBehaviour
         
     }
 
-    private void PauseResume(bool pause)
+    public void PauseResume(bool pause)
     {
         isPaused = pause;
         pauseMenuUI.SetActive(pause);
         Time.timeScale = pause ? 0f : 1f;
+        if (pause)
+        {
+            CustomInput.Instance.ShowCursor();
+            playerManager.GetComponent<PlayerController>().canControlPlayer = false; // Disable player control when paused
+        }
+        else
+        {
+            CustomInput.Instance.HideCursor();
+            playerManager.GetComponent<PlayerController>().canControlPlayer = true; // Enable player control when resumed
+        }
     }
 }

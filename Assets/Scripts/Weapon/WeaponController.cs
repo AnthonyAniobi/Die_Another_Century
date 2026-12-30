@@ -58,7 +58,7 @@ public class WeaponController : MonoBehaviour
         // this is only valid for sword type weapons
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealth enemy = other.GetComponent<EnemyHealth>();
+            HealthController enemy = other.GetComponent<HealthController>();
             if (enemy != null)
             {
                 enemy.TakeDamage(weaponType.GetWeaponDamage(), gameObject.transform.position);

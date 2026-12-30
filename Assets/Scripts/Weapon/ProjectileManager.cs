@@ -30,7 +30,7 @@ public class ProjectileManager : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            EnemyHealth enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            HealthController enemyHealth = collision.gameObject.GetComponent<HealthController>();
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(

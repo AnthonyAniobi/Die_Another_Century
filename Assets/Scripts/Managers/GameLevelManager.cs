@@ -38,6 +38,7 @@ public class GameLevelManager : MonoBehaviour
     // UI References for Joysticks and Buttons
     [SerializeField] private GameObject controllerPanel;
     
+    
     private Vector3 playerStartPosition = new Vector3(23.9f, 2.1f, 58.7f); // Set the player's starting position
 
     private GameObject currentPlayer = null;
@@ -53,17 +54,7 @@ public class GameLevelManager : MonoBehaviour
     internal Transform currentRescuedNPC = null;
     private bool canSpawnEnemies = true;
 
-    // void Awake()
-    // {
-    //     if(instance != null && instance != this)
-    //     {
-    //         Destroy(this.gameObject);
-    //     }
-    //     else
-    //     {
-    //         instance = this;
-    //     }
-    // }
+    
 
     void OnEnable()
     {
@@ -93,6 +84,8 @@ public class GameLevelManager : MonoBehaviour
         removeAllEnemiesAndNPCs();
         infoPanel.SetActive(false);
         controllerPanel.SetActive(false);
+        currentHealth = maxHealth;
+        UpdateUI();
     }
 
     void Update()

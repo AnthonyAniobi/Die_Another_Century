@@ -7,6 +7,12 @@ public class BackgroundMusic : MonoBehaviour
     private AudioSource audioSource;
     private float volume = 1.0f; // Default volume
 
+    public float Volume
+    {
+        get { return volume; }
+        set { SetVolume(value); }
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this)
