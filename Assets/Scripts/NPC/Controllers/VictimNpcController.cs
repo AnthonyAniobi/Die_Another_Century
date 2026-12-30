@@ -83,6 +83,7 @@ public class VictimNpcController : NpcController
             ) // if the npc mission has not started yet and the npc is requesting a mission and the player has no active mission then start negotiating
         {
             // if the npc mission has not started yet start negotiating
+            Debug.Log("VictimNpcController: Starting negotiation with player.");
             npcState = NpcStateEnum.Negotiating;
         }else if(
             npcState == NpcStateEnum.NotStarted 

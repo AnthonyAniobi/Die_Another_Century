@@ -4030,7 +4030,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.2804277
   m_Height: 2.068712
@@ -4087,6 +4087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   animator: {fileID: 5048551115691746043}
   mapIcon: {fileID: 2303125315181710125}
+  isPlayerDead: 0
 --- !u!114 &3989997880855205612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4184,7 +4185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c131be12d391e4debac3caaacd38baa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveController
-  JumpHeight: 1.2
   Gravity: -15
   JumpTimeout: 0.5
   FallTimeout: 0.15

@@ -31,6 +31,7 @@ public class PlayerManager : MonoBehaviour
     }
     public void Initialize(PlayerTypeEnum type)
     {
+        Debug.Log("PlayerManager: Initializing player with type: " + type);
         playerType = type;
         ActivatePlayerType(type);
         animator.avatar = GlobalDataManager.Instance.GetAvatarForPlayerType(type);
@@ -77,6 +78,7 @@ public class PlayerManager : MonoBehaviour
         );
         // initialize player aim controller
         GetComponent<PlayerAimController>().Initialize();
+        Debug.Log("PlayerManager: Player initialized with type: " + type);
     }
 
     void ActivatePlayerType(PlayerTypeEnum type)
