@@ -3936,6 +3936,7 @@ GameObject:
   - component: {fileID: 7186044679469753595}
   - component: {fileID: 4422377495810952700}
   - component: {fileID: 8462204412700735755}
+  - component: {fileID: 3764814707966894041}
   m_Layer: 0
   m_Name: PlayerArmature
   m_TagString: Player
@@ -4064,6 +4065,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5223bd2ff47f4a0b8187c9ca400e8a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  playerType: 0
+  swat: {fileID: 1506560378243837884}
+  specialForces: {fileID: 2490181782960701079}
+  warSoldier: {fileID: 4940596319520886046}
+  gasMaskSoldier: {fileID: 4839560522708529567}
+  futuristicTrooper: {fileID: 6907549508122189655}
+  playerNameText: {fileID: 5352466344615102023}
+  image: {fileID: 5183150101913721518}
 --- !u!114 &3364840261501747970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4163,6 +4172,28 @@ MonoBehaviour:
   mapCamera: {fileID: 1131759503766191127}
   playerTransform: {fileID: 7738328198994984081}
   missionText: {fileID: 2962795269537890323}
+--- !u!114 &3764814707966894041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2294358955928755850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c131be12d391e4debac3caaacd38baa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveController
+  JumpHeight: 1.2
+  Gravity: -15
+  JumpTimeout: 0.5
+  FallTimeout: 0.15
+  Grounded: 1
+  CinemachineCameraTarget: {fileID: 7118293629633325830}
+  TopClamp: 70
+  BottomClamp: -30
+  CameraAngleOverride: 0
+  LockCameraPosition: 0
 --- !u!1 &2303125315181710125
 GameObject:
   m_ObjectHideFlags: 0

@@ -38,7 +38,11 @@ public class PlayerManager : MonoBehaviour
         playerName = type.GetDisplayName();
         playerNameText.text = playerName;
         image.sprite = sprite;
+        // initialize player controller
+        // GetComponent<PlayerController>().Initialize(type);
+        // initialize attack controller
         GetComponent<PlayerAttackController>().Initialize(type);
+        // initialize starting ammo
         GetComponent<PlayerAmmoManager>().Initialize(new Dictionary<WeaponType, int>
         {
             { WeaponType.None, 0},
@@ -49,6 +53,12 @@ public class PlayerManager : MonoBehaviour
             { WeaponType.Grenade, 5},
             {WeaponType.RPG, 10},
         });
+        
+        // initialize health
+        GetComponent<HealthController>().Initialize(
+            playerType.GetHealth(),
+            HealthTypeEnum.Player
+            );
     }
 
     void ActivatePlayerType(PlayerTypeEnum type)

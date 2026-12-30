@@ -12,19 +12,13 @@ public class HealthController : MonoBehaviour
 
     //
     private int maxHealth = 3; // maximum health of the enemy
-    private HealthType healthType = HealthType.Enemy; // type of health (Enemy, NPC, player)
+    private HealthTypeEnum healthType = HealthTypeEnum.Enemy; // type of health (Enemy, NPC, player)
     private Animator animator;
     private int currentHealth;
     private bool isDead = false;
     
-    public enum HealthType
-    {
-        Enemy,
-        NPC, 
-        player,
-    }
 
-    public void Initialize(int maxHealth, HealthType healthType)
+    public void Initialize(int maxHealth, HealthTypeEnum healthType)
     {
         this.maxHealth = maxHealth;
         this.healthType = healthType;

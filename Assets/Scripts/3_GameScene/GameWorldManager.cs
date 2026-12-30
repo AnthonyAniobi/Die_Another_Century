@@ -37,10 +37,12 @@ public class GameWorldManager : MonoBehaviour
     {
         
         playerInstance = Instantiate(
-            GlobalDataManager.Instance.playerPrefab
-            , spawnPosition, Quaternion.identity);
-        PlayerType playerType = playerInstance.GetComponentInChildren<PlayerType>(true);
-        if (playerType == null)
+            GlobalDataManager.Instance.playerPrefab, 
+            spawnPosition, 
+            Quaternion.identity
+        );
+        PlayerManager playerManager = playerInstance.GetComponentInChildren<PlayerManager>(true);
+        if (playerManager == null)
         {
             Debug.LogError("GameWorldManager: the instantiated player prefab has no PlayerType component.");
             return;
@@ -52,7 +54,7 @@ public class GameWorldManager : MonoBehaviour
             return;
         }
 
-        // playerType.InitializePlayerType(GameManager.Instance.selectedPlayerType);
+        playerManager.InitializePlayerType(GameManager.Instance.selectedPlayerType);
     }
 
     public void ShowPopUpMessage(string message)
