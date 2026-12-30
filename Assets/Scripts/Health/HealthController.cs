@@ -29,6 +29,7 @@ public class HealthController : MonoBehaviour
             floatingHealthCanvas.worldCamera = Camera.main; // Assign the main camera to the canvas
             floatingHealthCanvas.enabled = true; // Enable the canvas
         }
+        UpdateHealthUI();
     }
 
     void Start()
@@ -73,6 +74,40 @@ public class HealthController : MonoBehaviour
         else
         {
             GetComponent<NpcController>().SetHurtAnimation();
+        }
+        UpdateHealthUI();
+    }
+
+    private void UpdateHealthUI()
+    {
+        if (healthBarSlider != null)
+        {
+            healthBarSlider.value = (float)currentHealth / maxHealth;
+        }
+
+        if (healthText != null)
+        {
+            healthText.text = $"{currentHealth}/{maxHealth}";
+        }
+
+        if (healthBarFillImage != null)
+        {
+            float fillAmount = (float)currentHealth / maxHealth;
+            healthBarFillImage.fillAmount = fillAmount;
+
+            // Change color based on health percentage
+            if (fillAmount > 0.5f)
+            {
+                healthBarFillImage.color = Color.green;
+            }
+            else if (fillAmount > 0.2f)
+            {
+                healthBarFillImage.color = Color.yellow;
+            }
+            else
+            {
+                healthBarFillImage.color = Color.red;
+            }
         }
     }
 

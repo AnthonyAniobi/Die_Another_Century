@@ -19,6 +19,7 @@ public class CustomInput : MonoBehaviour
     internal bool jump;
     internal bool nextWeapon;
     internal bool prevWeapon;
+    internal bool pauseGame;
     // dialog inputs
     internal bool dialogNext;
     internal bool dialogPrev;
@@ -55,6 +56,7 @@ public class CustomInput : MonoBehaviour
                 cameraSwitch = inputActions.FindAction("SwitchCamera").WasPerformedThisFrame();
                 sprint = inputActions.FindAction("Sprint").IsPressed();
                 jump = inputActions.FindAction("Jump").WasPerformedThisFrame();
+                pauseGame = inputActions.FindAction("Pause").WasPerformedThisFrame();
                 nextWeapon = inputActions.FindAction("Next").WasPerformedThisFrame();
                 prevWeapon = inputActions.FindAction("Previous").WasPerformedThisFrame();
             }else if(inputMap == InputMap.Dialog){

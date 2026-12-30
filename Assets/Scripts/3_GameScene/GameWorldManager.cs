@@ -4,6 +4,9 @@ public class GameWorldManager : MonoBehaviour
 {
     [Header("Game World Settings")]
     public Vector3 playerSpawnPosition;
+    
+    [Header("Pause Menu Settings")]
+    [SerializeField] private GameObject pauseMenuUI;
 
     [Header("Pop-Up Message Settings")]
     [SerializeField] private GameObject popUpParent;
@@ -12,6 +15,8 @@ public class GameWorldManager : MonoBehaviour
     internal MissionData currentMissionData;
     internal int currentMissionChapterIndex = 0;
     public MissionData previewMission;
+    // pause scenes
+    private bool isPaused = false;
 
 
     public MissionChapter currentChapter
@@ -34,6 +39,16 @@ public class GameWorldManager : MonoBehaviour
     void Start()
     {
         InitializePlayer(playerSpawnPosition);
+        CustomInput.Instance.HideCursor();
+        pauseMenuUI.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (CustomInput.Instance.pauseGame)
+        {
+            PauseResume(!isPaused);
+        }
     }
 
     private void InitializePlayer(Vector3 spawnPosition)
@@ -63,5 +78,12 @@ public class GameWorldManager : MonoBehaviour
     public void ShowPopUpMessage(string message)
     {
         
+    }
+
+    private void PauseResume(bool pause)
+    {
+        isPaused = pause;
+        pauseMenuUI.SetActive(pause);
+        Time.timeScale = pause ? 0f : 1f;
     }
 }
