@@ -15,7 +15,7 @@ public class AnimalNpcMoveController : MonoBehaviour
 
     private AudioClip LandingAudioClip;
     private AudioClip[] FootstepAudioClips;
-    [Range(0, 1)] public float FootstepAudioVolume = 0.5f;
+    private float FootstepAudioVolume = 0.5f;
 
     // player
     private float _speed;

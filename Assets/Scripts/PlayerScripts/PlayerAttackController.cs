@@ -203,9 +203,9 @@ public class PlayerAttackController : MonoBehaviour
         {
             if(isAttacking) return; // Prevent starting a new attack if already attacking
             isAttacking = true;
-            if(IsAimedWeapon){ // only face camera for aimed weapons
-                gameObject.GetComponent<PlayerController>().FaceCamera();
-            }
+            // if(IsAimedWeapon){ // only face camera for aimed weapons
+            //     gameObject.GetComponent<PlayerController>().FaceCamera();
+            // }
             animator.SetTrigger("Attack");
             weapon.GetComponent<WeaponController>().StartAttack(IsAimedWeapon);
             EndAttack();

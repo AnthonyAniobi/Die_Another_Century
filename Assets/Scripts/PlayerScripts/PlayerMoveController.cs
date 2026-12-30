@@ -3,7 +3,7 @@ using PlayerData;
 using Unity.Cinemachine;
 using System.Collections;
 
-public class PlayerController : MonoBehaviour
+public class PlayerMoveController : MonoBehaviour
 {
     private float MoveSpeed = 2.0f;
 

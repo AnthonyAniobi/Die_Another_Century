@@ -71,6 +71,13 @@ public class GlobalDataManager : MonoBehaviour
     public Sprite gasMaskSoldierPlayerSprite;
     public Sprite futuristicPlayerSprite;
 
+    [Header("Player Avatars")]
+    public Avatar swatAvatar;
+    public Avatar specialForcesAvatar;
+    public Avatar warSoldierAvatar;
+    public Avatar gasMaskSoldierAvatar;
+    public Avatar futuristicTrooperAvatar;
+
 
     public GameObject GetWeaponPrefab(WeaponType weaponType)
     {
@@ -132,6 +139,26 @@ public class GlobalDataManager : MonoBehaviour
                 return futuristicPlayerSprite;
             default:
                 Debug.LogWarning("GlobalDataManager: No sprite found for player type: " + playerType);
+                return null;
+        }
+    }
+
+    public Avatar GetAvatarForPlayerType(PlayerTypeEnum playerType)
+    {
+        switch (playerType)
+        {
+            case PlayerTypeEnum.Swat:
+                return swatAvatar;
+            case PlayerTypeEnum.SpecialForces:
+                return specialForcesAvatar;
+            case PlayerTypeEnum.WarSoldier:
+                return warSoldierAvatar;
+            case PlayerTypeEnum.GasMaskSoldier:
+                return gasMaskSoldierAvatar;
+            case PlayerTypeEnum.FuturisticSoldier:
+                return futuristicTrooperAvatar;
+            default:
+                Debug.LogWarning("GlobalDataManager: No avatar found for player type: " + playerType);
                 return null;
         }
     }

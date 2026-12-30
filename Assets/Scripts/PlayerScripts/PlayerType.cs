@@ -46,16 +46,15 @@ public class PlayerType : MonoBehaviour
         playerNameText.text = playerName;
         image.sprite = sprite;
         GetComponent<PlayerAttackController>().Initialize(type);
-        GetComponent<PlayerHealth>().Initialize(type.GetHealth());
         GetComponent<PlayerAmmoManager>().Initialize(new Dictionary<WeaponType, int>
         {
-            { WeaponType.None, 0 },
-            {WeaponType.knife, 1},
-            { WeaponType.Pistol, 5 },
+            { WeaponType.None, 0},
+            { WeaponType.knife, 1},
+            { WeaponType.Pistol, 5},
             { WeaponType.Rifle, 15},
-            { WeaponType.Shotgun, 12 },
-            { WeaponType.Grenade, 5 },
-            {WeaponType.RPG, 10 },
+            { WeaponType.Shotgun, 12},
+            { WeaponType.Grenade, 5},
+            {WeaponType.RPG, 10},
         });
     }
 

@@ -6,7 +6,8 @@ public class FarmAnimalNPC : MonoBehaviour
     public float runSpeed = 5f;
     public float rotationSmoothTime = 0.12f;
     public float speedChangeRate = 10f;
-
+    public Transform eyeTransform; // Assign your map icon prefab in the inspector
+    
     public void Initialize()
     {
         AudioClip landingAudioClip = GlobalDataManager.Instance.playerLandingClip; // Assign your landing audio clip here
@@ -19,6 +20,7 @@ public class FarmAnimalNPC : MonoBehaviour
             landingAudioClip,
             footstepAudioClips
         );
+        GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 2f);
     }
     public void ToggleMapIcon(bool isVisible)
     {

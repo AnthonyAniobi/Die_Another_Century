@@ -5800,7 +5800,7 @@ MonoBehaviour:
   hat: {fileID: 6780606190427059153}
   pitchfork: {fileID: 8907816550994220710}
   canvas: {fileID: 2230180057397661536}
-  eyeTransform: {fileID: 2008537934911190728}
+  eyeTransform: {fileID: 2375970750770039605}
   moveSpeed: 2
   sprintSpeed: 5.335
   npcMissionEnum: 0
@@ -5843,9 +5843,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29ddcd8ef2baa48308e55ad01057a485, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HummanoidNpcMoveController
-  LandingAudioClip: {fileID: 0}
-  FootstepAudioClips: []
-  FootstepAudioVolume: 0.5
 --- !u!114 &5433981345535285428
 MonoBehaviour:
   m_ObjectHideFlags: 0
