@@ -29,8 +29,8 @@ public class MissionObstacle
     public MissionObstacle(
         EnemyTypeEnum enemyType,
         Vector3 spawnLocation,
-        Vector2 patrolArea = Vector2.zero,
-        Vector3 direction = Vector3.zero
+        Vector2 patrolArea,
+        Vector3 direction
     )
     {
         this.enemyType = enemyType;
@@ -41,12 +41,51 @@ public class MissionObstacle
 
     public MissionObstacle(
         EnemyTypeEnum enemyType,
+        Vector3 spawnLocation,
+        Vector2 patrolArea
+    ) : this(enemyType, spawnLocation, patrolArea, Vector3.zero)
+    {
+    }
+
+    public MissionObstacle(
+        EnemyTypeEnum enemyType,
         Vector3 spawnLocation
+    ) : this(enemyType, spawnLocation, Vector2.zero, Vector3.zero)
+    {
+    }
+}
+
+
+
+
+public class SpawnLocation
+{
+    public Vector3 spawnLocation; // the location where the enemy will spawn
+    public Vector2 patrolArea; // the area in which the enemy will patrol (x = width, y = height)
+    public Vector3 direction; // the direction in which the enemy will patrol (x = width, y = height, z = depth)
+
+    public SpawnLocation(
+        Vector3 spawnLocation,
+        Vector2 patrolArea,
+        Vector3 direction
     )
     {
-        this.enemyType = enemyType;
         this.spawnLocation = spawnLocation;
-        this.patrolArea = new Vector2(0, 0); // Default patrol area if not specified
+        this.patrolArea = patrolArea;
+        this.direction = direction;
+    }
+
+    public SpawnLocation(
+        Vector3 spawnLocation,
+        Vector2 patrolArea
+    ) : this(spawnLocation, patrolArea, Vector3.zero)
+    {
+    }
+
+    public SpawnLocation(
+        Vector3 spawnLocation
+    ) : this(spawnLocation, Vector2.zero, Vector3.zero)
+    {
     }
 }
 

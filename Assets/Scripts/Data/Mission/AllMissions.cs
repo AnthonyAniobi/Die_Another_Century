@@ -3,15 +3,80 @@ using UnityEngine;
 
 static public class AllMissions
 {
-    
+    // first mission: rescue farmer wife from bandits in wooden fence area
+    static internal MissionData rescueFarmerWife = new MissionData
+    {
+        requestingNpc = GlobalDataManager.Instance.farmerNPCPrefab,
+        missionType = NpcMissionEnum.Rescue,
+        missionChapters = new List<MissionChapter>
+        {
+            new MissionChapter
+            {
+                targetNpc = GameObject.Find("FarmerWife"),
+                targetLocation = GameObject.Find("FarmerHouse"),
+                obstacles = [...startPath, ...startToWoodenFence, ...woodenFenceArea].map(spawnLocation => new MissionObstacle(EnemyTypeEnum.Brute, spawnLocation.position, spawnLocation.patrolArea, spawnLocation.direction)).ToList(),
+                returnObstacles = [...startToWoodenFence, ...woodenFenceArea].map(spawnLocation => new MissionObstacle(EnemyTypeEnum.Brute, spawnLocation.position, spawnLocation.patrolArea, spawnLocation.direction)).ToList()
+            }
+        }
+    };
     // enemy spawn locations that can be used for different missions
     // start path is the path from start of player to the cross road
-    static internal List<MissionObstacle> startPath = new List<MissionObstacle>
+    static internal List<SpawnLocation> startPath = new List<SpawnLocation>
     {
-        new MissionObstacle(EnemyTypeEnum.Brute, new Vector3(210f, 1.78f, 166.89f), new Vector2(0, 0)),
-        new MissionObstacle(EnemyTypeEnum.Brute, new Vector3(222.88f, 1.9f, 173.62f), new Vector2(4, 3)),
-        new MissionObstacle(EnemyTypeEnum.Brute, new Vector3(253.37f, 3.11f, 188.42f), new Vector2(0, 0)),
-        new MissionObstacle(EnemyTypeEnum.Brute, new Vector3(268.02f, 3.23f, 211.62f), new Vector2(5, 4)),
-        new MissionObstacle(EnemyTypeEnum.Brute, new Vector3(303.8f, 3.56f, 203.1f), new Vector2(4, 4)),
+        new SpawnLocation(new Vector3(210f, 1.78f, 166.89f), new Vector2(0, 0)),
+        new SpawnLocation(new Vector3(222.88f, 1.9f, 173.62f), new Vector2(4, 3)),
+        new SpawnLocation(new Vector3(253.37f, 3.11f, 188.42f), new Vector2(0, 0)),
+        new SpawnLocation(new Vector3(268.02f, 3.23f, 211.62f), new Vector2(5, 4)),
+        new SpawnLocation(new Vector3(303.8f, 3.56f, 203.1f), new Vector2(4, 4)),
+    };
+    // from start path to the wooden fence area
+    static internal List<SpawnLocation> startToWoodenFence = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(343.16f, 3.23f, 211.62f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+        new SpawnLocation(new Vector3(377.35f, 3.94f, 258.49f), new Vector2(5, 6)),
+        new SpawnLocation(new Vector3(413.23f, 3.86f, 279.6f), new Vector2(6, 6)),
+        new SpawnLocation(new Vector3(439.42f, 3.99f, 277.92f), new Vector2(0, 0), new Vector3(0, -90, 0)),
+        new SpawnLocation(new Vector3(478.77f, 4.31f, 293.17f), new Vector2(0, 0), new Vector3(0, -117, 0)),
+        new SpawnLocation(new Vector3(497.91f, 6.16f, 296.88f), new Vector2(0, 0), new Vector3(0, -117, 0)),
+        new SpawnLocation(new Vector3(513.26f, 7.08f, 304.72f), new Vector2(6, 5)),
+        new SpawnLocation(new Vector3(529.6f, 7.08f, 314.33f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+    };
+    // from path to the wooden fence area to tavern
+    static internal List<SpawnLocation> pathToWoodenFenceToOutdoorTavern = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(417.86f, 4.04f, 262.7f), new Vector2(5, 5)),
+        new SpawnLocation(new Vector3(415.69f, 7.1f, 231.2f), new Vector2(6, 7)),
+        new SpawnLocation(new Vector3(425.22f, 8.46f, 199.39f), new Vector2(0, 0), new Vector3(0, -90, 0)),
+    };
+    static internal List<SpawnLocation> poultryToOutdoorTavern = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(381.74f, 5.83f, 213.29f), new Vector2(0, 0), new Vector3(0, -24, 0)),
+        new SpawnLocation(new Vector3(397.92f, 7.37f, 197.86f), new Vector2(4, 5)),
+        new SpawnLocation(new Vector3(429.58f, 9f, 185.93f), new Vector2(3, 4)),
+    };
+
+    // from start path to the brick fence region
+    static internal List<SpawnLocation> startPathToBrickFence = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(312.92f, 3.56f, 241.7f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+        new SpawnLocation(new Vector3(327.01f, 7.52f, 268.16f), new Vector2(4, 5)),
+        new SpawnLocation(new Vector3(327.86f, 7.35f, 284.98f), new Vector2(0, 0), new Vector3(0, 90, 0))
+    };
+    // from the brick fence left gate to the small house
+    static internal List<SpawnLocation> brickHouseLeftGateToSmallHouse = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(294.91f, 7.35f, 338.6f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+        new SpawnLocation(new Vector3(271.24f, 7.35f, 353.74f), new Vector2(5, 6) ),
+        new SpawnLocation(new Vector3(258f, 7.35f, 382.2f), new Vector2(4, 5))
+    };
+
+    // within the wooden fence area
+    static internal List<SpawnLocation> woodenFenceArea = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(530.9f, 7.1f, 327.05f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+        new SpawnLocation(new Vector3(522.77f, 7.1f, 339.36f), new Vector2(4, 5)),
+        new SpawnLocation(new Vector3(545.97f, 7.1f, 339.36f), new Vector2(0, 0), new Vector3(0, -90, 0)),
+        new SpawnLocation(new Vector3(548.13f, 7.1f, 328.43f), new Vector2(0, 0), new Vector3(0, -90, 0)),
+        new SpawnLocation(new Vector3(526.61f, 7.1f, 349.99f), new Vector2(8, 7)),
     };
 }
