@@ -81,6 +81,22 @@ static public class AllMissions
         new SpawnLocation(new Vector3(325.05f,7.09f,353.17f), new Vector2(0, 0), new Vector3(0, 180, 0)),
     };
 
+    // GetMissionData
+    static internal MissionData GetMissionData(this MissionEnum missionEnum)
+    {
+        switch (missionEnum)
+        {
+            case MissionEnum.RescueFarmerWife:
+                return rescueFarmerWife;
+            case MissionEnum.RescueWomansHusband:
+                return rescueWomansHusband;
+            case MissionEnum.RescueFarmerWorkers:
+                return rescueFarmerWorker;
+            default:
+                return null;
+        }
+    }
+
     // first mission: rescue farmer wife from bandits in wooden fence area
     static internal MissionData rescueFarmerWife = new MissionData(
         missionType: NpcMissionEnum.Rescue,

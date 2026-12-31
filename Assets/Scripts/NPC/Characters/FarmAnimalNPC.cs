@@ -7,6 +7,7 @@ public class FarmAnimalNPC : MonoBehaviour
     public float rotationSmoothTime = 0.12f;
     public float speedChangeRate = 10f;
     public Transform eyeTransform; // Assign your map icon prefab in the inspector
+    public MissionEnum missionType;
     
     public void Initialize()
     {

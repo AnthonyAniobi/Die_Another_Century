@@ -12,7 +12,6 @@ public class VictimNpcController : NpcController
     // internal variables
     internal NpcStateEnum npcState = NpcStateEnum.NotStarted; // The current state of the NPC
     internal NpcMissionEnum npcMission = NpcMissionEnum.Rescue; // The current mission of the NPC
-    
     private Transform playerTransform;
     private float dieDelay = 1f; // Delay before removing the NPC after death
 

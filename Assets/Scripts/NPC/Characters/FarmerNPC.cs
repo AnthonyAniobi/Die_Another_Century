@@ -11,21 +11,21 @@ public class FarmerNPC : MonoBehaviour
     [Header("Farmer NPC Settings")]
     [SerializeField] private float moveSpeed = 2.0f;
     [SerializeField] private float sprintSpeed = 5.335f;
-    [SerializeField] private NpcMissionEnum npcMissionEnum;
 
 
     public bool isHatVisible = true;
     public bool isPitchforkVisible = true;
+    internal MissionData missionData;
 
     public void Initialize(
         bool hatVisible = true,
         bool pitchforkVisible = true,
-        NpcMissionEnum mission = NpcMissionEnum.Request
+        MissionEnum mission = MissionEnum.None
     )
     {
         isHatVisible = hatVisible;
         isPitchforkVisible = pitchforkVisible;
-        npcMissionEnum = mission;
+        missionData = mission.GetMissionData();
         canvas.worldCamera = Camera.main;
         UpdateAppearance();
         GetComponent<HummanoidNpcMoveController>().Initialize(
@@ -35,11 +35,14 @@ public class FarmerNPC : MonoBehaviour
             footstepAudioClips: GlobalDataManager.Instance.playerFootstepClips
         );
         GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
+        GetComponent<VictimNpcController>().Initialize(
+            npcMission: missionData.missionType
+        );
     }
 
     void Start()
     {
-        Initialize(isHatVisible, isPitchforkVisible, npcMissionEnum);
+        // Initialize(isHatVisible, isPitchforkVisible, npcMissionEnum);
     }
 
     void Update()
