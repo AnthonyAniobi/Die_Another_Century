@@ -105,10 +105,10 @@ public class VictimNpcController : NpcController
         else if(
             npcState == NpcStateEnum.Negotiating
             && gameWorldManager.currentMissionData != null
-            && (
-                gameWorldManager.currentMissionData.requestingNpc == this.gameObject
-                || gameWorldManager.currentChapter.targetNpc == this.gameObject
-            )
+            // && (
+            //     gameWorldManager.currentMissionData.requestingNpc == this.gameObject
+            //     || gameWorldManager.currentChapter.targetNpc == this.gameObject
+            // )
         )
         {
             // if the npc is negotiating and the player has accepted the mission then start the mission
@@ -131,12 +131,12 @@ public class VictimNpcController : NpcController
         {
             if(gameWorldManager.currentMissionData != null && gameWorldManager.currentChapter != null)
             {
-                if(gameWorldManager.currentChapter.targetNpc == this.gameObject)
-                {
-                    gameWorldManager.ShowPopUpMessage("Mission Failed: Target NPC has died.");
-                    gameWorldManager.currentMissionData = null;
-                    gameWorldManager.currentMissionChapterIndex = 0;
-                }
+                // if(gameWorldManager.currentChapter.targetNpc == this.gameObject)
+                // {
+                //     gameWorldManager.ShowPopUpMessage("Mission Failed: Target NPC has died.");
+                //     gameWorldManager.currentMissionData = null;
+                //     gameWorldManager.currentMissionChapterIndex = 0;
+                // }
             }
         }
         RemoveNpcAfterDeath(dieDelay);

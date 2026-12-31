@@ -4,19 +4,44 @@ using UnityEngine;
 
 public class MissionData
 {
-    public GameObject requestingNpc; // the npc requesting the mission
-    
+    public TargetRegion targetRegion; // the region where the mission would end
     public List<MissionChapter> missionChapters; // the chapters of the mission, each chapter has a target npc and a target location
     public NpcMissionEnum missionType; // the type of mission (request, rescue, escort)
+
+    public MissionData(
+        NpcMissionEnum missionType,
+        TargetRegion targetRegion,
+        List<MissionChapter> missionChapters
+    )
+    {
+        this.targetRegion = targetRegion;
+        this.missionChapters = missionChapters;
+        this.missionType = missionType;
+    }
 }
 
 public class MissionChapter
 {
-    public GameObject targetNpc; // the npc that is the target of the mission (the one that needs to be rescued or escorted)
-    public GameObject targetLocation; // the location that the npc needs to be escorted to or the location that the rescued npc needs to be taken to
-
+    public NpcTypeEnum targetNpc; // the npc that is the target of the mission (the one that needs to be rescued or escorted)
+    public SpawnLocation targetLocation; // the location where the target npc is located
     public List<MissionObstacle> obstacles; // the obstacles in this chapter
     public List<MissionObstacle> returnObstacles; // the obstacles in this chapter when returning if the player is requesting npc
+    public List<EnemyTypeEnum> enemyTypes; // the types of enemies that can spawn in this chapter
+
+    public MissionChapter(
+        NpcTypeEnum targetNpc,
+        SpawnLocation targetLocation,
+        List<MissionObstacle> obstacles,
+        List<MissionObstacle> returnObstacles,
+        List<EnemyTypeEnum> enemyTypes
+    )
+    {
+        this.targetNpc = targetNpc;
+        this.targetLocation = targetLocation;
+        this.obstacles = obstacles;
+        this.returnObstacles = returnObstacles;
+        this.enemyTypes = enemyTypes;
+    }
 }
 
 public class MissionObstacle
@@ -86,6 +111,22 @@ public class SpawnLocation
         Vector3 spawnLocation
     ) : this(spawnLocation, Vector2.zero, Vector3.zero)
     {
+    }
+}
+
+
+public class TargetRegion
+{
+    public Vector3 center; // the center of the region
+    public float radius; // the radius of the region
+
+    public TargetRegion(
+        Vector3 center,
+        float radius
+    )
+    {
+        this.center = center;
+        this.radius = radius;
     }
 }
 

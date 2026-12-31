@@ -9,8 +9,10 @@ public enum NpcTypeEnum
 {
     MordernWorker,
     MordernWoman,
-    Farmer,
-    Bandit,
+    Farmer, // has a hat and pitchfork
+    Villager, // has a hat and no pitchfork
+    YoungVillager, // has no hat and no pitchfork
+    Woman,
     Chicken,
     Cow,
     Rabbit   

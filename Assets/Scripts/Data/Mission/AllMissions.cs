@@ -1,24 +1,17 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+
+public enum MissionEnum
+{
+    None,
+    RescueFarmerWife,
+    RescueWomansHusband,
+    RescueFarmerWorkers
+}
 
 static public class AllMissions
 {
-    // first mission: rescue farmer wife from bandits in wooden fence area
-    static internal MissionData rescueFarmerWife = new MissionData
-    {
-        requestingNpc = GlobalDataManager.Instance.farmerNPCPrefab,
-        missionType = NpcMissionEnum.Rescue,
-        missionChapters = new List<MissionChapter>
-        {
-            new MissionChapter
-            {
-                targetNpc = GameObject.Find("FarmerWife"),
-                targetLocation = GameObject.Find("FarmerHouse"),
-                obstacles = [...startPath, ...startToWoodenFence, ...woodenFenceArea].map(spawnLocation => new MissionObstacle(EnemyTypeEnum.Brute, spawnLocation.position, spawnLocation.patrolArea, spawnLocation.direction)).ToList(),
-                returnObstacles = [...startToWoodenFence, ...woodenFenceArea].map(spawnLocation => new MissionObstacle(EnemyTypeEnum.Brute, spawnLocation.position, spawnLocation.patrolArea, spawnLocation.direction)).ToList()
-            }
-        }
-    };
     // enemy spawn locations that can be used for different missions
     // start path is the path from start of player to the cross road
     static internal List<SpawnLocation> startPath = new List<SpawnLocation>
@@ -79,4 +72,167 @@ static public class AllMissions
         new SpawnLocation(new Vector3(548.13f, 7.1f, 328.43f), new Vector2(0, 0), new Vector3(0, -90, 0)),
         new SpawnLocation(new Vector3(526.61f, 7.1f, 349.99f), new Vector2(8, 7)),
     };
+
+    static internal List<SpawnLocation> brickFenceArea = new List<SpawnLocation>
+    {
+        new SpawnLocation(new Vector3(332.709f,7.09f,302.98f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+        new SpawnLocation(new Vector3(321.769f,7.09f,311.01f), new Vector2(5, 6) ),
+        new SpawnLocation(new Vector3(340.92f,7.09f,334.88f), new Vector2(4, 5)),
+        new SpawnLocation(new Vector3(325.05f,7.09f,353.17f), new Vector2(0, 0), new Vector3(0, 180, 0)),
+    };
+
+    // first mission: rescue farmer wife from bandits in wooden fence area
+    static internal MissionData rescueFarmerWife = new MissionData(
+        missionType: NpcMissionEnum.Rescue,
+        targetRegion: new TargetRegion(new Vector3(191.67f,1.52f,169.47f), 2f),
+        missionChapters: new List<MissionChapter>
+        {
+            new MissionChapter(
+                targetNpc: NpcTypeEnum.Woman,
+                targetLocation: new SpawnLocation(
+                    new Vector3(502.54f,7.90f,344.61f),
+                    new Vector2(0, 0),
+                    new Vector3(0, 90, 0)
+                ),
+                obstacles: startPath
+                    .Concat(startToWoodenFence)
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                returnObstacles: startToWoodenFence
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                enemyTypes: new List<EnemyTypeEnum> { EnemyTypeEnum.Brute }
+            )
+        }
+    );
+    // second mission: rescue farmer wife's husband from bandits in wooden fence area
+    static internal MissionData rescueWomansHusband = new MissionData(
+        missionType: NpcMissionEnum.Rescue,
+        targetRegion: new TargetRegion(new Vector3(243.24f,2.01f,198.72f), 2f),
+        missionChapters: new List<MissionChapter>
+        {
+            new MissionChapter(
+                targetNpc: NpcTypeEnum.Farmer,
+                targetLocation: new SpawnLocation(
+                    new Vector3(549.034f,7.429f,352.73f),
+                    new Vector2(0, 0),
+                    new Vector3(0, -90, 0)
+                ),
+                obstacles: startPath
+                    .Concat(startToWoodenFence)
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                returnObstacles: startToWoodenFence
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                enemyTypes: new List<EnemyTypeEnum> { EnemyTypeEnum.Brute }
+            )
+        }
+    );
+    // second mission: rescue farmer workman from bandits in brick fence area
+    static internal MissionData rescueFarmerWorker = new MissionData(
+        missionType: NpcMissionEnum.Rescue,
+        targetRegion: new TargetRegion(new Vector3(394.989f,7.159f,227.86f), 2f),
+        missionChapters: new List<MissionChapter>
+        {
+            new MissionChapter(
+                targetNpc: NpcTypeEnum.YoungVillager,
+                targetLocation: new SpawnLocation(
+                    new Vector3(313.049f,7.329f,318.299f),
+                    new Vector2(0, 0),
+                    new Vector3(0, 0, 0)
+                ),
+                obstacles: startPath
+                    .Concat(startToWoodenFence)
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                returnObstacles: startToWoodenFence
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                enemyTypes: new List<EnemyTypeEnum> { EnemyTypeEnum.Brute, EnemyTypeEnum.Ninja }
+            ),
+            new MissionChapter(
+                targetNpc: NpcTypeEnum.YoungVillager,
+                targetLocation: new SpawnLocation(
+                    new Vector3(355.5f,7.329f,328.82f),
+                    new Vector2(0, 0),
+                    new Vector3(0, 0, 0)
+                ),
+                obstacles: startPath
+                    .Concat(startToWoodenFence)
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                returnObstacles: startToWoodenFence
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                enemyTypes: new List<EnemyTypeEnum> { EnemyTypeEnum.Brute, EnemyTypeEnum.Ninja }
+            ),
+            new MissionChapter(
+                targetNpc: NpcTypeEnum.YoungVillager,
+                targetLocation: new SpawnLocation(
+                    new Vector3(354.66f,7.329f,313.799f),
+                    new Vector2(0, 0),
+                    new Vector3(0, -90, 0)
+                ),
+                obstacles: startPath
+                    .Concat(startToWoodenFence)
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                returnObstacles: startToWoodenFence
+                    .Concat(woodenFenceArea)
+                    .Select(spawnLocation => new MissionObstacle(
+                        EnemyTypeEnum.Brute,
+                        spawnLocation.spawnLocation,
+                        spawnLocation.patrolArea,
+                        spawnLocation.direction))
+                    .ToList(),
+                enemyTypes: new List<EnemyTypeEnum> { EnemyTypeEnum.Brute, EnemyTypeEnum.Ninja }
+            )
+        }
+    );
 }
