@@ -12,6 +12,7 @@ public class GameWorldManager : MonoBehaviour
 
     [Header("Pop-Up Message Settings")]
     [SerializeField] private GameObject popUpParent;
+    [SerializeField] private GameObject popUpPrefab;
     //
     internal GameObject playerInstance;
     internal PlayerManager playerManager;
@@ -83,7 +84,17 @@ public class GameWorldManager : MonoBehaviour
 
     public void ShowPopUpMessage(string message)
     {
-        
+        GameObject popUpInstance = Instantiate(popUpPrefab, popUpParent.transform);
+        PopupController popupController = popUpInstance.GetComponent<PopupController>();
+        if (popupController != null)
+        {
+            popupController.ShowPopup(message);
+        }
+        else
+        {
+            Debug.LogError("GameWorldManager: The instantiated pop-up prefab has no PopupController component.");
+            Destroy(popUpInstance);
+        }
     }
 
     public void PauseResume(bool pause)

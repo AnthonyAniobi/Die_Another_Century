@@ -25,6 +25,7 @@ public class EnemyController : NpcController
     private bool isPatrolling = true; // whether the enemy is patrolling or idle / chasing
     private float chaseLostTimer = 0f; // timer for how long the enemy has been chasing the player
     private float dieDelay = 1f; // delay before removing the enemy after death
+    private bool isDead;
 
     public void Initialize(
         bool isPatrolling, float patrolTimeX = 2f, float patrolTimeZ = 2f,
@@ -44,6 +45,11 @@ public class EnemyController : NpcController
 
     void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
+
         if(IsPlayerInAttackRange())
         {
             PerformAttack();
@@ -89,8 +95,17 @@ public class EnemyController : NpcController
 
     public override void NpcDies()
     {
-        // stop moving and disable the enemy
-        StopMoving();
+        if (isDead)
+        {
+            return;
+        }
+
+        isDead = true;
+        StopMoving(false);
+        if (TryGetComponent(out EnemyMovementController movementController))
+        {
+            movementController.enabled = false;
+        }
         animator.SetTrigger("Die");
         RemoveNpcAfterDeath(dieDelay);
     }

@@ -72,9 +72,9 @@ public static class EnemyTypeExtensions
         switch (enemyType)
         {
             case EnemyTypeEnum.Brute:
-                return 1.5f; // Duration of the brute's die animation
+                return 4.5f; // Duration of the brute's die animation
             case EnemyTypeEnum.Ninja:
-                return 1.0f; // Duration of the ninja's die animation
+                return 4.5f; // Duration of the ninja's die animation
             case EnemyTypeEnum.wolf:
                 return 1.2f; // Duration of the wolf's die animation
             case EnemyTypeEnum.crocodile:

@@ -19,15 +19,16 @@ public abstract class NpcController : MonoBehaviour
         {
             animator = GetComponent<Animator>();
         }
-    }
-    
-    void Start()
-    {
         if (mapIcon != null)
         {
             mapIcon.SetActive(false);
         }
     }
+    
+    // void Start()
+    // {
+        
+    // }
 
     public void SetHurtAnimation()
     {
@@ -37,11 +38,19 @@ public abstract class NpcController : MonoBehaviour
         }
     }
 
-    internal System.Collections.IEnumerator RemoveNpcAfterDeath(float delay)
+    internal void RemoveNpcAfterDeath(float delay)
     {
-        yield return new WaitForSeconds(delay);
-        Destroy(gameObject);
-    }
+        System.Collections.IEnumerator RemoveNpcAfterDeath(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            Destroy(gameObject);
+        }
+
+        StartCoroutine(RemoveNpcAfterDeath(delay));
+        
+    } 
+
+    
 
     public void ToggleMapIcon(bool isVisible)
     {

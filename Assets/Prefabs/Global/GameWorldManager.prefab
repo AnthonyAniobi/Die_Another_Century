@@ -1526,7 +1526,7 @@ GameObject:
   - component: {fileID: 3047154872768887897}
   - component: {fileID: 9075242304092458488}
   m_Layer: 5
-  m_Name: GameLevelManager
+  m_Name: GameWorldManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1633,6 +1633,7 @@ MonoBehaviour:
   pauseMenuUI: {fileID: 4679162086016752013}
   volumeSlider: {fileID: 1516100235753627795}
   popUpParent: {fileID: 2121293921527194070}
+  popUpPrefab: {fileID: 8019899521864169409, guid: 3fdd146c6857d471c8073c8262121bbe, type: 3}
 --- !u!1 &7486080971785456540
 GameObject:
   m_ObjectHideFlags: 0
