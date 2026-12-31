@@ -24,6 +24,30 @@ public class MissionObstacle
     public EnemyTypeEnum enemyType; // the type of enemy that is the obstacle (brute, ninja, wolf, crocodile)
     public Vector3 spawnLocation; // the location where the enemy will spawn
     public Vector2 patrolArea; // the area in which the enemy will patrol (x = width, y = height)
+    public Vector3 direction; // the direction in which the enemy will patrol (x = width, y = height, z = depth)
+
+    public MissionObstacle(
+        EnemyTypeEnum enemyType,
+        Vector3 spawnLocation,
+        Vector2 patrolArea = Vector2.zero,
+        Vector3 direction = Vector3.zero
+    )
+    {
+        this.enemyType = enemyType;
+        this.spawnLocation = spawnLocation;
+        this.patrolArea = patrolArea;
+        this.direction = direction;
+    }
+
+    public MissionObstacle(
+        EnemyTypeEnum enemyType,
+        Vector3 spawnLocation
+    )
+    {
+        this.enemyType = enemyType;
+        this.spawnLocation = spawnLocation;
+        this.patrolArea = new Vector2(0, 0); // Default patrol area if not specified
+    }
 }
 
 
