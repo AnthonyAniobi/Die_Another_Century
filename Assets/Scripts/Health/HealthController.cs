@@ -60,6 +60,7 @@ public class HealthController : MonoBehaviour
 
     public void TakeDamage(int damage, Vector3 hitDirection = default)
     {
+        Debug.Log($"{healthType} took {damage} damage!");
         if (isDead)
         {
             return;

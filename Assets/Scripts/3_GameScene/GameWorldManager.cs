@@ -16,9 +16,9 @@ public class GameWorldManager : MonoBehaviour
     //
     internal GameObject playerInstance;
     internal PlayerManager playerManager;
-    internal MissionData currentMissionData;
+    internal MissionData currentMissionData = null;
     internal int currentMissionChapterIndex = 0;
-    public MissionData previewMission;
+    public MissionData previewMission = null;
     // pause scenes
     private bool isPaused = false;
 
