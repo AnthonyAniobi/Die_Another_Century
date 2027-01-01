@@ -60,14 +60,25 @@ public class CustomInput : MonoBehaviour
                 nextWeapon = inputActions.FindAction("Next").WasPerformedThisFrame();
                 prevWeapon = inputActions.FindAction("Previous").WasPerformedThisFrame();
             }else if(inputMap == InputMap.Dialog){
-                dialogNext = inputActions.FindAction("Next").WasPerformedThisFrame();
-                dialogPrev = inputActions.FindAction("Previous").WasPerformedThisFrame();
+                move = Vector2.zero;
+                look = Vector2.zero;
+                attackSingle = false;
+                attackContinuous = false;
+                reload = false;
+                cameraSwitch = false;
+                sprint = false;
+                jump = false;
+                pauseGame = false;
+                nextWeapon = false;
+                prevWeapon = false;
+                // dialogNext = inputActions.FindAction("Next").WasPerformedThisFrame();
+                // dialogPrev = inputActions.FindAction("Previous").WasPerformedThisFrame();
             }
         }
     }
 
 
-    void SetPlayerInputMap()
+    public void SetPlayerInputMap()
     {
         inputActions.Disable();
         inputMap = InputMap.Player;
@@ -75,7 +86,7 @@ public class CustomInput : MonoBehaviour
         inputActions.Enable();
     }
 
-    void SetDialogInputMap()
+    public void SetDialogInputMap()
     {
         inputActions.Disable();
         inputMap = InputMap.Dialog;

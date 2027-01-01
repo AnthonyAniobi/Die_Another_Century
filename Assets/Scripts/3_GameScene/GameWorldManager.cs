@@ -5,7 +5,7 @@ public class GameWorldManager : MonoBehaviour
 {
     [Header("Game World Settings")]
     public Vector3 playerSpawnPosition;
-    public GameObject npcParent;
+    
     
     [Header("Pause Menu Settings")]
     [SerializeField] private GameObject pauseMenuUI;
@@ -24,7 +24,7 @@ public class GameWorldManager : MonoBehaviour
     // pause scenes
     private bool isPaused = false;
     private ForestWorldBuilder forestWorldBuilder = new ForestWorldBuilder();
-
+    private GameObject npcParent;
 
     public MissionChapter currentChapter
     {
@@ -45,6 +45,9 @@ public class GameWorldManager : MonoBehaviour
 
     void Start()
     {
+        npcParent = new GameObject("NPCs");
+        dialogController.HideDialog(); // Ensure the dialog is hidden at the start
+        
         InitializePlayer(playerSpawnPosition);
         InitializeNpcsInWorld();
         CustomInput.Instance.HideCursor();
@@ -201,20 +204,20 @@ public class GameWorldManager : MonoBehaviour
     {
         previewMission = missionData;
         dialogController.ShowDialog(
-            title: "NPC Request",
-            message: "You have encountered a distressed NPC. Approach them to negotiate their rescue.",
+            title: missionData.missionTitle,
+            message: missionData.missionDescription,
             acceptButtonText: "Accept",
             declineButtonText: "Decline",
             onAccept: () =>
             {
-                Debug.Log("Player accepted the NPC's request.");
-                // Handle mission acceptance logic here
+                Debug.Log("GameWorldManager: Player accepted the NPC's mission request.");
+                currentMissionData = missionData;
                 previewMission = null; // Clear the preview mission after acceptance
             },
             onDecline: () =>
             {
-                Debug.Log("Player declined the NPC's request.");
-                // Handle mission decline logic here
+                Debug.Log("GameWorldManager: Player declined the NPC's mission request.");
+                currentMissionData = null;
                 previewMission = null; // Clear the preview mission after decline
             }
         );
