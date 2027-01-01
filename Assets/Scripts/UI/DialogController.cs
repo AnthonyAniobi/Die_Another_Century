@@ -55,16 +55,16 @@ public class DialogController : MonoBehaviour
     {
         Debug.Log("DialogController: Accept button clicked.");
         Action callback = onAccept;
-        HideDialog();
         callback?.Invoke();
+        HideDialog();
     }
 
     public void OnDeclineButtonClicked()
     {
         Debug.Log("DialogController: Decline button clicked.");
         Action callback = onDecline;
-        HideDialog();
         callback?.Invoke();
+        HideDialog();
     }
 
     public void OnCloseButtonClicked()
