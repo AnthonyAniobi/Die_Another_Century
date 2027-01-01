@@ -94,7 +94,6 @@ public class VictimNpcController : NpcController
         {
             // if the npc mission has not started yet start negotiating
             gameWorldManager.NpcRequestingMission(this, missionData);
-            gameWorldManager.ShowPopUpMessage("You have encountered a distressed NPC. Approach them to negotiate their rescue.");
             // npcState = NpcStateEnum.Negotiating;
         }else if(
             npcState == NpcStateEnum.NotStarted 

@@ -23333,6 +23333,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3804454486100108794, guid: 99291ea7d4c08494d90818f4063fd475, type: 3}
+      propertyPath: banditPrefab
+      value: 
+      objectReference: {fileID: 2823456912772329934, guid: ea493c592e758464b800f7e7e7688dd1, type: 3}
     - target: {fileID: 7295221284630633370, guid: 99291ea7d4c08494d90818f4063fd475, type: 3}
       propertyPath: m_LocalPosition.x
       value: 382.10385
