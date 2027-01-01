@@ -9,14 +9,16 @@ public class WomanNPC : MonoBehaviour
     [Header("Woman NPC Settings")]
     [SerializeField] private float moveSpeed = 2.0f;
     [SerializeField] private float sprintSpeed = 5.335f;
-    [SerializeField] private NpcMissionEnum npcMissionEnum;
+    
+
+    private MissionData missionData;
 
 
     public void Initialize(
-        NpcMissionEnum mission = NpcMissionEnum.Request
+        MissionData mission = null
     )
     {
-        npcMissionEnum = mission;
+        missionData = mission;
         canvas.worldCamera = Camera.main;
         GetComponent<HummanoidNpcMoveController>().Initialize(
             moveSpeed: moveSpeed,
@@ -29,7 +31,7 @@ public class WomanNPC : MonoBehaviour
 
     void Start()
     {
-        Initialize(npcMissionEnum);
+        Initialize(missionData);
     }
 
     void Update()

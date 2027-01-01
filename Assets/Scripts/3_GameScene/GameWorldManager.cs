@@ -5,6 +5,7 @@ public class GameWorldManager : MonoBehaviour
 {
     [Header("Game World Settings")]
     public Vector3 playerSpawnPosition;
+    public GameObject npcParent;
     
     [Header("Pause Menu Settings")]
     [SerializeField] private GameObject pauseMenuUI;
@@ -21,6 +22,7 @@ public class GameWorldManager : MonoBehaviour
     public MissionData previewMission = null;
     // pause scenes
     private bool isPaused = false;
+    private ForestWorldBuilder forestWorldBuilder = new ForestWorldBuilder();
 
 
     public MissionChapter currentChapter
@@ -80,6 +82,90 @@ public class GameWorldManager : MonoBehaviour
         }
 
         playerManager.Initialize(GameManager.Instance.selectedPlayerType);
+    }
+
+    private void InitializeNpcsInWorld()
+    {
+        foreach (NpcPosition npcPosition in forestWorldBuilder.npcPositions)
+        {
+            GameObject npcPrefab = GlobalDataManager.Instance.GetNpcPrefab(npcPosition.npcType);
+            if (npcPrefab == null)
+            {
+                Debug.LogError($"GameWorldManager: No prefab found for NPC type {npcPosition.npcType}.");
+                continue;
+            }
+
+            GameObject npcInstance = Instantiate(
+                npcPrefab,
+                npcPosition.location.spawnLocation,
+                Quaternion.Euler(npcPosition.location.direction),
+                npcParent.transform
+            );
+
+            // VictimNpcController victimNpcController = npcInstance.GetComponent<VictimNpcController>();
+            // if (victimNpcController == null)
+            // {
+            //     Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no VictimNpcController component.");
+            //     Destroy(npcInstance);
+            //     continue;
+            // }
+
+            // victimNpcController.Initialize(
+            //     npcMission: npcPosition.npcMission.missionType,
+            //     // npcPosition.npcMission.npcLaggingDistance,
+            //     // npcPosition.npcMission.npcLostDistance,
+            //     // npcPosition.npcMission.dieDelay,
+            //     missionData: npcPosition.npcMission
+            // );
+            // setup for different NPC types 
+            if(npcPosition.npcType == NpcTypeEnum.Farmer || npcPosition.npcType == NpcTypeEnum.Villager || npcPosition.npcType == NpcTypeEnum.YoungVillager)
+            {
+                FarmerNPC farmerNPC = npcInstance.GetComponent<FarmerNPC>();
+                if(farmerNPC == null)
+                {
+                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no FarmerNPC component.");
+                    Destroy(npcInstance);
+                    continue;
+                }
+                farmerNPC.Initialize(
+                    hatVisible: npcPosition.npcType == NpcTypeEnum.Farmer || npcPosition.npcType == NpcTypeEnum.Villager, // Only show hat for Farmer or villager
+                    pitchforkVisible: npcPosition.npcType == NpcTypeEnum.Farmer, // Only show pitchfork for Farmer
+                    mission: npcPosition.npcMission
+                );
+            }
+            else if(npcPosition.npcType == NpcTypeEnum.Woman)
+            {
+                WomanNPC womanNPC = npcInstance.GetComponent<WomanNPC>();
+                if(womanNPC == null)
+                {
+                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no WomanNPC component.");
+                    Destroy(npcInstance);
+                    continue;
+                }
+                womanNPC.Initialize(
+                    mission: npcPosition.npcMission
+                );
+            }
+            else if(npcPosition.npcType == NpcTypeEnum.MordernWoman || npcPosition.npcType == NpcTypeEnum.MordernWorker)
+            {
+                MordernPersonNPC mordernPersonNPC = npcInstance.GetComponent<MordernPersonNPC>();
+                if(mordernPersonNPC == null)
+                {
+                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no MordernPersonNPC component.");
+                    Destroy(npcInstance);
+                    continue;
+                }
+                mordernPersonNPC.Initialize(
+                    mission: npcPosition.npcMission
+                );
+            }
+            else if(npcPosition.npcType == NpcTypeEnum.MordernWoman || npcPosition.npcType == NpcTypeEnum.MordernWorker)
+            {
+                victimNpcController.SetNpcAnimatorController(GlobalDataManager.Instance.mordernPersonNpcAnimatorController);
+            }
+
+            
+        }
     }
 
     public void ShowPopUpMessage(string message)

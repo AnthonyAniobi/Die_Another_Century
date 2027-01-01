@@ -20,12 +20,12 @@ public class FarmerNPC : MonoBehaviour
     public void Initialize(
         bool hatVisible = true,
         bool pitchforkVisible = true,
-        MissionEnum mission = MissionEnum.None
+        MissionData mission = null
     )
     {
         isHatVisible = hatVisible;
         isPitchforkVisible = pitchforkVisible;
-        missionData = mission.GetMissionData();
+        missionData = mission;
         canvas.worldCamera = Camera.main;
         UpdateAppearance();
         GetComponent<HummanoidNpcMoveController>().Initialize(

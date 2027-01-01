@@ -162,4 +162,23 @@ public class GlobalDataManager : MonoBehaviour
                 return null;
         }
     }
+
+    public GameObject GetNpcPrefab(NpcTypeEnum npcType)
+    {
+        switch (npcType)
+        {
+            case NpcTypeEnum.Farmer:
+            case NpcTypeEnum.Villager:
+            case NpcTypeEnum.YoungVillager:
+                return farmerNPCPrefab;
+            case NpcTypeEnum.Woman:
+                return womanNPCPrefab;
+            case NpcTypeEnum.MordernWoman:
+            case NpcTypeEnum.MordernWorker:
+                return mordernPersonNPCPrefab;
+            default:
+                Debug.LogWarning("GlobalDataManager: No prefab found for NPC type: " + npcType);
+                return null;
+        }
+    }
 }
