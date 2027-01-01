@@ -60,7 +60,7 @@ public class RequestRescueCharacter : MonoBehaviour
         
         GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
         GetComponent<VictimNpcController>().Initialize(
-            npcMission: missionData.missionType,
+            npcMission: missionData == null ? NpcMissionEnum.Request : missionData.missionType,
             missionData: missionData
         );
     }

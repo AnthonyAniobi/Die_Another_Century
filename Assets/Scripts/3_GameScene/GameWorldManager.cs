@@ -255,7 +255,10 @@ public class GameWorldManager : MonoBehaviour
                 Quaternion.Euler(chapter.targetLocation.direction),
                 missionParent.transform
             );
-
+            victimNpcInstance.GetComponent<RequestRescueCharacter>().Initialize(
+                npcType: chapter.targetNpc,
+                mission: null
+            );
         }
         
     }

@@ -33,6 +33,10 @@ public class VictimNpcController : NpcController
         this.npcLostDistance = npcLostDistance;
         this.dieDelay = dieDelay;
         this.missionData = missionData;
+        if(missionData == null)
+        {
+            npcState = NpcStateEnum.Negotiating; // If no mission data is provided, the NPC starts in negotiating state
+        }
     }
 
     void Update()
