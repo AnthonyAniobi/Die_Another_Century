@@ -90,7 +90,13 @@ public class RequestRescueCharacter : MonoBehaviour
 
     private void UpdateAppearance()
     {
-        hat.SetActive(npcType == NpcTypeEnum.Farmer || npcType == NpcTypeEnum.Villager);
-        pitchfork.SetActive(npcType == NpcTypeEnum.Farmer);
+        if (hat != null)
+        {
+            hat.SetActive(npcType == NpcTypeEnum.Farmer || npcType == NpcTypeEnum.Villager);
+        }
+        if (pitchfork != null)
+        {
+            pitchfork.SetActive(npcType == NpcTypeEnum.Farmer);
+        }
     }
 }

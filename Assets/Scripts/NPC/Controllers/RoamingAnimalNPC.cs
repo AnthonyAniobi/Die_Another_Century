@@ -14,6 +14,22 @@ public class RoamingAnimalNPC : NpcController
     private float currentWaitTime;
     private bool isMoving = true;
     private Animator animator;
+
+    public void Initialize(
+        float movementSpeed = 5.0f,
+        float movementTimeLowerRange = 2.0f,
+        float movementTimeUpperRange = 5.0f,
+        float waitTimeLowerRange = 1.0f,
+        float waitTimeUpperRange = 3.0f
+    )
+    {
+        this.movementSpeed = movementSpeed;
+        this.movementTimeLowerRange = movementTimeLowerRange;
+        this.movementTimeUpperRange = movementTimeUpperRange;
+        this.waitTimeLowerRange = waitTimeLowerRange;
+        this.waitTimeUpperRange = waitTimeUpperRange;
+    }
+
     void Start()
     {
         movementTime = Random.Range(movementTimeLowerRange, movementTimeUpperRange);

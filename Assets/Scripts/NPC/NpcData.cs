@@ -81,4 +81,20 @@ static class NpcStateEnumExtensions
     {
         return GlobalDataManager.Instance.playerFootstepClips;
     }
+    public static float MovementTimeLowerRange(this NpcTypeEnum npcType)
+    {
+        return 2.0f;
+    }
+    public static float MovementTimeUpperRange(this NpcTypeEnum npcType)
+    {
+        return 5.0f;
+    }
+    public static float WaitTimeLowerRange(this NpcTypeEnum npcType)
+    {
+        return 1.0f;
+    }
+    public static float WaitTimeUpperRange(this NpcTypeEnum npcType)
+    {
+        return 3.0f;
+    }
 }
