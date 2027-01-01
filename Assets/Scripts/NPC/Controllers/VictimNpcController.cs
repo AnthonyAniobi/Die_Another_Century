@@ -88,7 +88,7 @@ public class VictimNpcController : NpcController
             ) // if the npc mission has not started yet and the npc is requesting a mission and the player has no active mission then start negotiating
         {
             // if the npc mission has not started yet start negotiating
-            gameWorldManager.NpcRequestingMission(missionData);
+            gameWorldManager.NpcRequestingMission(this, missionData);
             gameWorldManager.ShowPopUpMessage("You have encountered a distressed NPC. Approach them to negotiate their rescue.");
             // npcState = NpcStateEnum.Negotiating;
         }else if(
@@ -141,7 +141,11 @@ public class VictimNpcController : NpcController
         RemoveNpcAfterDeath(dieDelay);
     }
 
-    
+    public void MissionAccepted()
+    {
+        npcState = NpcStateEnum.Started;
+        ToggleMapIcon(true);
+    }
 
     private bool IsPlayerInCloseRange()
     {

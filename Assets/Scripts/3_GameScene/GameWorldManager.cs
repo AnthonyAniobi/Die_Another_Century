@@ -25,6 +25,7 @@ public class GameWorldManager : MonoBehaviour
     private bool isPaused = false;
     private ForestWorldBuilder forestWorldBuilder = new ForestWorldBuilder();
     private GameObject npcParent;
+    private GameObject missionParent; // parent to hold all mission chapter related objects
 
     public MissionChapter currentChapter
     {
@@ -200,7 +201,9 @@ public class GameWorldManager : MonoBehaviour
         }
     }
 
-    public void NpcRequestingMission(MissionData missionData)
+    public void NpcRequestingMission(
+        VictimNpcController npcController,
+        MissionData missionData)
     {
         previewMission = missionData;
         dialogController.ShowDialog(
@@ -213,6 +216,8 @@ public class GameWorldManager : MonoBehaviour
                 Debug.Log("GameWorldManager: Player accepted the NPC's mission request.");
                 currentMissionData = missionData;
                 previewMission = null; // Clear the preview mission after acceptance
+                npcController.MissionAccepted();
+                StartMissionChapter(0);
             },
             onDecline: () =>
             {
@@ -222,4 +227,37 @@ public class GameWorldManager : MonoBehaviour
             }
         );
     }
+
+
+    public void StartMissionChapter(int chapterIndex)
+    {
+        if (missionParent != null)
+        {
+            Destroy(missionParent);
+        }
+        missionParent = new GameObject("MissionChapterObjects");
+        currentMissionChapterIndex = chapterIndex;
+        if (currentMissionData == null)
+        {
+            Debug.LogError("GameWorldManager: No current mission data available to start a chapter.");
+            return;
+        }
+
+        if (chapterIndex < 0 || chapterIndex >= currentMissionData.missionChapters.Count)
+        {
+            Debug.LogError($"GameWorldManager: Invalid chapter index {chapterIndex} for mission '{currentMissionData.missionTitle}'.");
+            return;
+        }
+
+        currentMissionChapterIndex = chapterIndex;
+        MissionChapter chapter = currentMissionData.missionChapters[chapterIndex];
+
+        // Instantiate chapter objects
+        // instantiate the vitim npc if the chapter requires a rescue mission
+        public GameObject victimNpcPrefab = GlobalDataManager.Instance.GetNpcPrefab(
+            chapter.targetNpc
+            );
+        
+    }
+
 }
