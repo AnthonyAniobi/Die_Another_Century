@@ -7,8 +7,6 @@ public class NpcData
 
 public enum NpcTypeEnum
 {
-    MordernWorker,
-    MordernWoman,
     Farmer, // has a hat and pitchfork
     Villager, // has a hat and no pitchfork
     YoungVillager, // has no hat and no pitchfork
