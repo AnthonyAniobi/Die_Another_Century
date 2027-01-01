@@ -14,6 +14,7 @@ public class GameWorldManager : MonoBehaviour
     [Header("Pop-Up Message Settings")]
     [SerializeField] private GameObject popUpParent;
     [SerializeField] private GameObject popUpPrefab;
+    [SerializeField] private DialogController dialogController;
     //
     internal GameObject playerInstance;
     internal PlayerManager playerManager;
@@ -166,7 +167,6 @@ public class GameWorldManager : MonoBehaviour
 
     public void ShowPopUpMessage(string message)
     {
-        Debug.Log($"GameWorldManager: Showing pop-up message: {message}");
         GameObject popUpInstance = Instantiate(popUpPrefab, popUpParent.transform);
         PopupController popupController = popUpInstance.GetComponent<PopupController>();
         if (popupController != null)
@@ -200,6 +200,23 @@ public class GameWorldManager : MonoBehaviour
     public void NpcRequestingMission(MissionData missionData)
     {
         previewMission = missionData;
-        Debug.Log($"GameWorldManager: NPC is requesting a mission: {missionData.missionType}");
+        dialogController.ShowDialog(
+            title: "NPC Request",
+            message: "You have encountered a distressed NPC. Approach them to negotiate their rescue.",
+            acceptButtonText: "Accept",
+            declineButtonText: "Decline",
+            onAccept: () =>
+            {
+                Debug.Log("Player accepted the NPC's request.");
+                // Handle mission acceptance logic here
+                previewMission = null; // Clear the preview mission after acceptance
+            },
+            onDecline: () =>
+            {
+                Debug.Log("Player declined the NPC's request.");
+                // Handle mission decline logic here
+                previewMission = null; // Clear the preview mission after decline
+            }
+        );
     }
 }

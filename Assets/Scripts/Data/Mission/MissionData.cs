@@ -8,12 +8,19 @@ public class MissionData
     public List<MissionChapter> missionChapters; // the chapters of the mission, each chapter has a target npc and a target location
     public NpcMissionEnum missionType; // the type of mission (request, rescue, escort)
 
+    public string missionTitle;
+    public string missionDescription;
+
     public MissionData(
+        string missionTitle,
+        string missionDescription,
         NpcMissionEnum missionType,
         TargetRegion targetRegion,
         List<MissionChapter> missionChapters
     )
     {
+        this.missionTitle = missionTitle;
+        this.missionDescription = missionDescription;
         this.targetRegion = targetRegion;
         this.missionChapters = missionChapters;
         this.missionType = missionType;

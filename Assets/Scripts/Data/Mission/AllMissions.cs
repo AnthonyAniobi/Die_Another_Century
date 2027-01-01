@@ -99,6 +99,8 @@ static public class AllMissions
 
     // first mission: rescue farmer wife from bandits in wooden fence area
     static internal MissionData rescueFarmerWife = new MissionData(
+        missionTitle: "Rescue the Farmer's Wife",
+        missionDescription: "The farmer's wife has been captured by bandits in the wooden fence area. You must rescue her before it's too late.",
         missionType: NpcMissionEnum.Request,
         targetRegion: new TargetRegion(new Vector3(191.67f,1.52f,169.47f), 2f),
         missionChapters: new List<MissionChapter>
@@ -133,6 +135,8 @@ static public class AllMissions
     );
     // second mission: rescue farmer wife's husband from bandits in wooden fence area
     static internal MissionData rescueWomansHusband = new MissionData(
+        missionTitle: "Rescue the Farmer's Wife's Husband",
+        missionDescription: "The farmer's wife's husband has been captured by bandits in the wooden fence area. You must rescue him before it's too late.",
         missionType: NpcMissionEnum.Request,
         targetRegion: new TargetRegion(new Vector3(243.24f,2.01f,198.72f), 2f),
         missionChapters: new List<MissionChapter>
@@ -167,6 +171,8 @@ static public class AllMissions
     );
     // second mission: rescue farmer workman from bandits in brick fence area
     static internal MissionData rescueFarmerWorker = new MissionData(
+        missionTitle: "Rescue the Farmer's Worker",
+        missionDescription: "The farmer's worker has been captured by bandits in the brick fence area. You must rescue him before it's too late.",
         missionType: NpcMissionEnum.Request,
         targetRegion: new TargetRegion(new Vector3(394.989f,7.159f,227.86f), 2f),
         missionChapters: new List<MissionChapter>
