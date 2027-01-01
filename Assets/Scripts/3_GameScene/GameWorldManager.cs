@@ -260,6 +260,49 @@ public class GameWorldManager : MonoBehaviour
                 mission: null
             );
         }
+
+        for (int i = 0; i < chapter.obstacles.Count; i++)
+        {
+            if(chapter.obstacles == null || chapter.obstacles.Count <= 0)
+            {
+                Debug.LogWarning($"GameWorldManager: No obstacles defined for chapter {chapterIndex} of mission '{currentMissionData.missionTitle}'.");
+                continue;
+            }
+            if(chapter.enemyTypes == null || chapter.enemyTypes.Count <= 0)
+            {
+                Debug.LogWarning($"GameWorldManager: No enemy types defined for chapter {chapterIndex} of mission '{currentMissionData.missionTitle}'.");
+                continue;
+            }
+            
+            MissionObstacle missionObject = chapter.obstacles[i];
+            EnemyTypeEnum enemyType = missionObject.enemyType = chapter.enemyTypes[i % chapter.enemyTypes.Count];
+            GameObject enemyPrefab = GlobalDataManager.Instance.GetEnemyPrefab(enemyType);
+            if (enemyPrefab == null)
+            {
+                Debug.LogWarning($"GameWorldManager: No prefab found for enemy type {enemyType}.");
+                continue;
+            }
+            GameObject missionObjectInstance = Instantiate(
+                enemyPrefab,
+                missionObject.spawnLocation,
+                Quaternion.Euler(missionObject.direction),
+                missionParent.transform
+            );
+            if(enemyType == EnemyTypeEnum.Brute || enemyType == EnemyTypeEnum.Ninja)
+            {
+                BanditNPC banditNPC = missionObjectInstance.GetComponent<BanditNPC>();
+                if(banditNPC == null)
+                {
+                    Debug.LogError($"GameWorldManager: The instantiated enemy prefab of type {enemyType} has no BanditNPC component.");
+                    Destroy(missionObjectInstance);
+                    continue;
+                }
+                banditNPC.Initialize(
+                    enemyType,
+                    missionObject.patrolArea
+                );
+            }
+        }
         
     }
 

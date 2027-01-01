@@ -36,6 +36,7 @@ public class VictimNpcController : NpcController
         if(missionData == null)
         {
             npcState = NpcStateEnum.Negotiating; // If no mission data is provided, the NPC starts in negotiating state
+            ToggleMapIcon(true); // Show map icon for the NPC when negotiating and no mission is provided this means the npc is to be rescued by the player
         }
     }
 

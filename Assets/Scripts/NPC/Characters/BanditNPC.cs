@@ -13,15 +13,21 @@ public class BanditNPC : MonoBehaviour
 
     void Start()
     {
-       Initialize(enemyType); 
+    //    Initialize(enemyType); 
     }
 
-    public void Initialize(EnemyTypeEnum type)
+    public void Initialize(
+        EnemyTypeEnum type,
+        Vector2 patrolTime
+    )
     {
         enemyType = type;
         SetAvatar();
         SetActiveEnemyObject();
-        GetComponent<EnemyController>().Initialize(true);
+        GetComponent<EnemyController>().Initialize(true,
+        patrolTimeX: patrolTime.x,
+        patrolTimeZ: patrolTime.y
+        );
         GetComponent<HealthController>().Initialize(enemyType.GetMaxHealth(), HealthTypeEnum.Enemy);
         GetComponent<NpcLookout>().Initialize(
             enemyType == EnemyTypeEnum.Brute ? bruteEyeLevelTransform : ninjaEyeLevelTransform,

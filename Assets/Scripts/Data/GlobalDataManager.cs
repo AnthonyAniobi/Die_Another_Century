@@ -183,4 +183,21 @@ public class GlobalDataManager : MonoBehaviour
                 return null;
         }
     }
+
+    public GameObject GetEnemyPrefab(EnemyTypeEnum npcType)
+    {
+        switch (npcType)
+        {
+            case EnemyTypeEnum.Brute:
+            case EnemyTypeEnum.Ninja:
+                return banditPrefab;
+            case EnemyTypeEnum.crocodile:
+                return crocodilePrefab;
+            case EnemyTypeEnum.wolf:
+                return wolfPrefab;
+            default:
+                Debug.LogWarning("GlobalDataManager: No prefab found for Enemy NPC type: " + npcType);
+                return null;
+        }
+    }
 }

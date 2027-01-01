@@ -63,6 +63,8 @@ public class RequestRescueCharacter : MonoBehaviour
             npcMission: missionData == null ? NpcMissionEnum.Request : missionData.missionType,
             missionData: missionData
         );
+        // if user is to be rescued show the map icon for the npc
+        // if(missionData == null && npc)
     }
 
     void Start()

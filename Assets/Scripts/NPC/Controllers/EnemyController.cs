@@ -6,9 +6,8 @@ public class EnemyController : NpcController
 {
     public bool Patroll = true; // whether the enemy is patrolling or idle / chasing
     
-    [Tooltip("Distance to walk before turning")]
-    [SerializeField] private float patroltimeX = 2f; // time to walk horizontally before turning 
-    [SerializeField] private float patroltimeZ = 2f; // time to walk vertically before turning
+    private float patroltimeX = 2f; // time to walk horizontally before turning 
+    private float patroltimeZ = 2f; // time to walk vertically before turning
     [Tooltip("Distance to walk when hit by player")]
     [SerializeField] private float chaseTime = 2f;
     [SerializeField] private float hitReactionTime = 1.5f; // time to move to direction of hit
@@ -37,10 +36,17 @@ public class EnemyController : NpcController
         this.patroltimeX = patrolTimeX;
         this.patroltimeZ = patrolTimeZ;
         this.dieDelay = dieDelay;
+        chaseTimer = chaseTime; // initialize the chase timer to the chase time
+        if(patroltimeX <= 0 && patroltimeZ <= 0)
+        {
+            // if both patrol times are zero then enemy is idle
+            Patroll = false;
+        }
+
     }
     void Start()
     {
-        chaseTimer = chaseTime; // initialize the chase timer to the chase time
+        // chaseTimer = chaseTime; // initialize the chase timer to the chase time
     }
 
     void Update()
