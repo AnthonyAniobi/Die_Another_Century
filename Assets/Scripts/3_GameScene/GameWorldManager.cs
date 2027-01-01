@@ -45,6 +45,7 @@ public class GameWorldManager : MonoBehaviour
     void Start()
     {
         InitializePlayer(playerSpawnPosition);
+        InitializeNpcsInWorld();
         CustomInput.Instance.HideCursor();
         pauseMenuUI.SetActive(false);
         volumeSlider.value = BackgroundMusic.Instance.Volume; // Set the slider to the current volume
@@ -146,30 +147,26 @@ public class GameWorldManager : MonoBehaviour
                     mission: npcPosition.npcMission
                 );
             }
-            else if(npcPosition.npcType == NpcTypeEnum.MordernWoman || npcPosition.npcType == NpcTypeEnum.MordernWorker)
+            else if(npcPosition.npcType == NpcTypeEnum.Cow || npcPosition.npcType == NpcTypeEnum.Chicken || npcPosition.npcType == NpcTypeEnum.Rabbit)
             {
-                MordernPersonNPC mordernPersonNPC = npcInstance.GetComponent<MordernPersonNPC>();
-                if(mordernPersonNPC == null)
+                FarmAnimalNPC farmAnimalNPC = npcInstance.GetComponent<FarmAnimalNPC>();
+                if(farmAnimalNPC == null)
                 {
-                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no MordernPersonNPC component.");
+                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no FarmAnimalNPC component.");
                     Destroy(npcInstance);
                     continue;
                 }
-                mordernPersonNPC.Initialize(
+                farmAnimalNPC.Initialize(
                     mission: npcPosition.npcMission
                 );
             }
-            else if(npcPosition.npcType == NpcTypeEnum.MordernWoman || npcPosition.npcType == NpcTypeEnum.MordernWorker)
-            {
-                victimNpcController.SetNpcAnimatorController(GlobalDataManager.Instance.mordernPersonNpcAnimatorController);
-            }
-
             
         }
     }
 
     public void ShowPopUpMessage(string message)
     {
+        Debug.Log($"GameWorldManager: Showing pop-up message: {message}");
         GameObject popUpInstance = Instantiate(popUpPrefab, popUpParent.transform);
         PopupController popupController = popUpInstance.GetComponent<PopupController>();
         if (popupController != null)
@@ -198,5 +195,11 @@ public class GameWorldManager : MonoBehaviour
             CustomInput.Instance.HideCursor();
             playerManager.GetComponent<PlayerController>().canControlPlayer = true; // Enable player control when resumed
         }
+    }
+
+    public void NpcRequestingMission(MissionData missionData)
+    {
+        previewMission = missionData;
+        Debug.Log($"GameWorldManager: NPC is requesting a mission: {missionData.missionType}");
     }
 }

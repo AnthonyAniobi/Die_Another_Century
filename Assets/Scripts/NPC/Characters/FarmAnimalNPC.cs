@@ -7,10 +7,11 @@ public class FarmAnimalNPC : MonoBehaviour
     public float rotationSmoothTime = 0.12f;
     public float speedChangeRate = 10f;
     public Transform eyeTransform; // Assign your map icon prefab in the inspector
-    public MissionEnum missionType;
+    public MissionData mission;
     
-    public void Initialize()
+    public void Initialize(MissionData mission)
     {
+        this.mission = mission;
         AudioClip landingAudioClip = GlobalDataManager.Instance.playerLandingClip; // Assign your landing audio clip here
         AudioClip[] footstepAudioClips = GlobalDataManager.Instance.playerFootstepClips; // Assign your footstep audio clips
         GetComponent<AnimalNpcMoveController>().Initialize(
@@ -33,7 +34,7 @@ public class FarmAnimalNPC : MonoBehaviour
     }
     void Start()
     {
-        Initialize();
+        Initialize(mission);
     }
 
 }

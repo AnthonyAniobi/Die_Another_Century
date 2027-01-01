@@ -15688,7 +15688,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1557698204
 Transform:
   m_ObjectHideFlags: 0
@@ -23901,6 +23901,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9075242304092458488, guid: ef48c2f5499c04bf4b3a398eb8be165e, type: 3}
+      propertyPath: npcParent
+      value: 
+      objectReference: {fileID: 25706726}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -21,7 +21,6 @@ public class GlobalDataManager : MonoBehaviour
     [Header("Character Prefabs")]
     public GameObject farmerNPCPrefab;
     public GameObject womanNPCPrefab;
-    public GameObject mordernPersonNPCPrefab;
     public GameObject playerPrefab;
     public GameObject chickenPrefab;
     public GameObject cowPrefab;
@@ -173,9 +172,12 @@ public class GlobalDataManager : MonoBehaviour
                 return farmerNPCPrefab;
             case NpcTypeEnum.Woman:
                 return womanNPCPrefab;
-            case NpcTypeEnum.MordernWoman:
-            case NpcTypeEnum.MordernWorker:
-                return mordernPersonNPCPrefab;
+            case NpcTypeEnum.Cow:
+                return cowPrefab;
+            case NpcTypeEnum.Chicken:
+                return chickenPrefab;
+            case NpcTypeEnum.Rabbit:
+                return rabbitPrefab;
             default:
                 Debug.LogWarning("GlobalDataManager: No prefab found for NPC type: " + npcType);
                 return null;

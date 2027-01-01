@@ -74,7 +74,6 @@ public class VictimNpcController : NpcController
     
     public override void SetPlayerTransform(Transform player)
     {
-        Debug.Log($"VictimNpcController: Player transform set. {npcState} {npcMission}");
         GameWorldManager gameWorldManager = FindAnyObjectByType<GameWorldManager>();
         if(gameWorldManager == null)
         {
@@ -85,12 +84,13 @@ public class VictimNpcController : NpcController
             npcState == NpcStateEnum.NotStarted
             && npcMission == NpcMissionEnum.Request
             && gameWorldManager.currentMissionData == null
+            && gameWorldManager.previewMission == null
             ) // if the npc mission has not started yet and the npc is requesting a mission and the player has no active mission then start negotiating
         {
             // if the npc mission has not started yet start negotiating
-            Debug.Log("VictimNpcController: Starting negotiation with player.");
+            gameWorldManager.NpcRequestingMission(missionData);
             gameWorldManager.ShowPopUpMessage("You have encountered a distressed NPC. Approach them to negotiate their rescue.");
-            npcState = NpcStateEnum.Negotiating;
+            // npcState = NpcStateEnum.Negotiating;
         }else if(
             npcState == NpcStateEnum.NotStarted 
             && npcMission == NpcMissionEnum.Escort

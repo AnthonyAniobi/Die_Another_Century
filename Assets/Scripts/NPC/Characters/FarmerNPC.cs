@@ -36,7 +36,8 @@ public class FarmerNPC : MonoBehaviour
         );
         GetComponent<NpcLookout>().Initialize(eyeTransform, 30f, 10f);
         GetComponent<VictimNpcController>().Initialize(
-            npcMission: missionData.missionType
+            npcMission: missionData.missionType,
+            missionData: missionData
         );
     }
 
