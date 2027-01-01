@@ -243,9 +243,11 @@ public class GameWorldManager : MonoBehaviour
             return;
         }
 
-        if (chapterIndex < 0 || chapterIndex >= currentMissionData.missionChapters.Count)
+        if (currentMissionData.missionChapters == null ||
+            chapterIndex < 0 ||
+            chapterIndex >= currentMissionData.missionChapters.Count)
         {
-            Debug.LogError($"GameWorldManager: Invalid chapter index {chapterIndex} for mission '{currentMissionData.missionTitle}'.");
+            Debug.LogError($"GameWorldManager: Mission '{currentMissionData.missionTitle}' has no chapter at index {chapterIndex}.");
             return;
         }
 
@@ -254,9 +256,20 @@ public class GameWorldManager : MonoBehaviour
 
         // Instantiate chapter objects
         // instantiate the vitim npc if the chapter requires a rescue mission
-        public GameObject victimNpcPrefab = GlobalDataManager.Instance.GetNpcPrefab(
-            chapter.targetNpc
+        GameObject victimNpcPrefab = GlobalDataManager.Instance.GetNpcPrefab(chapter.targetNpc);
+        if (victimNpcPrefab == null){
+            Debug.LogWarning($"GameWorldManager: No prefab found for NPC type {chapter.targetNpc}.");
+            return;
+        }else
+        {
+            GameObject victimNpcInstance = Instantiate(
+                victimNpcPrefab,
+                chapter.targetLocation.spawnLocation,
+                Quaternion.Euler(chapter.targetLocation.direction),
+                missionParent.transform
             );
+            
+        }
         
     }
 
