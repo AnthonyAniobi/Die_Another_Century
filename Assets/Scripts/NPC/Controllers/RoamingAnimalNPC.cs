@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class RoamingAnimalNPC : NpcController
 {
-    public float movementSpeed = 5.0f;
-    public float movementTimeLowerRange = 2.0f;
-    public float movementTimeUpperRange = 5.0f;
-    public float waitTimeLowerRange = 1.0f;
-    public float waitTimeUpperRange = 3.0f;
+    private float movementSpeed;
+    private float movementTimeLowerRange;
+    private float movementTimeUpperRange;
+    private float waitTimeLowerRange;
+    private float waitTimeUpperRange;
     private RoamingDirection direction = RoamingDirection.Forward; 
     private float movementTime;
     private float currentMovementTime;
