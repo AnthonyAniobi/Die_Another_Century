@@ -108,63 +108,50 @@ public class GameWorldManager : MonoBehaviour
                 npcParent.transform
             );
 
-            // VictimNpcController victimNpcController = npcInstance.GetComponent<VictimNpcController>();
-            // if (victimNpcController == null)
-            // {
-            //     Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no VictimNpcController component.");
-            //     Destroy(npcInstance);
-            //     continue;
-            // }
-
-            // victimNpcController.Initialize(
-            //     npcMission: npcPosition.npcMission.missionType,
-            //     // npcPosition.npcMission.npcLaggingDistance,
-            //     // npcPosition.npcMission.npcLostDistance,
-            //     // npcPosition.npcMission.dieDelay,
-            //     missionData: npcPosition.npcMission
-            // );
-            // setup for different NPC types 
-            if(npcPosition.npcType == NpcTypeEnum.Farmer || npcPosition.npcType == NpcTypeEnum.Villager || npcPosition.npcType == NpcTypeEnum.YoungVillager)
+            if(npcPosition.npcType.IsRescueType())
             {
-                FarmerNPC farmerNPC = npcInstance.GetComponent<FarmerNPC>();
-                if(farmerNPC == null)
+                RequestRescueCharacter requestRescueCharacter = npcInstance.GetComponent<RequestRescueCharacter>();
+                if(requestRescueCharacter == null)
                 {
                     Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no FarmerNPC component.");
                     Destroy(npcInstance);
                     continue;
                 }
-                farmerNPC.Initialize(
-                    hatVisible: npcPosition.npcType == NpcTypeEnum.Farmer || npcPosition.npcType == NpcTypeEnum.Villager, // Only show hat for Farmer or villager
-                    pitchforkVisible: npcPosition.npcType == NpcTypeEnum.Farmer, // Only show pitchfork for Farmer
+                requestRescueCharacter.Initialize(
+                    npcType: npcPosition.npcType,
                     mission: npcPosition.npcMission
                 );
             }
-            else if(npcPosition.npcType == NpcTypeEnum.Woman)
+            else
             {
-                WomanNPC womanNPC = npcInstance.GetComponent<WomanNPC>();
-                if(womanNPC == null)
-                {
-                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no WomanNPC component.");
-                    Destroy(npcInstance);
-                    continue;
-                }
-                womanNPC.Initialize(
-                    mission: npcPosition.npcMission
-                );
+                
             }
-            else if(npcPosition.npcType == NpcTypeEnum.Cow || npcPosition.npcType == NpcTypeEnum.Chicken || npcPosition.npcType == NpcTypeEnum.Rabbit)
-            {
-                FarmAnimalNPC farmAnimalNPC = npcInstance.GetComponent<FarmAnimalNPC>();
-                if(farmAnimalNPC == null)
-                {
-                    Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no FarmAnimalNPC component.");
-                    Destroy(npcInstance);
-                    continue;
-                }
-                farmAnimalNPC.Initialize(
-                    mission: npcPosition.npcMission
-                );
-            }
+            // else if(npcPosition.npcType == NpcTypeEnum.Woman)
+            // {
+            //     WomanNPC womanNPC = npcInstance.GetComponent<WomanNPC>();
+            //     if(womanNPC == null)
+            //     {
+            //         Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no WomanNPC component.");
+            //         Destroy(npcInstance);
+            //         continue;
+            //     }
+            //     womanNPC.Initialize(
+            //         mission: npcPosition.npcMission
+            //     );
+            // }
+            // else if(npcPosition.npcType == NpcTypeEnum.Cow || npcPosition.npcType == NpcTypeEnum.Chicken || npcPosition.npcType == NpcTypeEnum.Rabbit)
+            // {
+            //     FarmAnimalNPC farmAnimalNPC = npcInstance.GetComponent<FarmAnimalNPC>();
+            //     if(farmAnimalNPC == null)
+            //     {
+            //         Debug.LogError($"GameWorldManager: The instantiated NPC prefab of type {npcPosition.npcType} has no FarmAnimalNPC component.");
+            //         Destroy(npcInstance);
+            //         continue;
+            //     }
+            //     farmAnimalNPC.Initialize(
+            //         mission: npcPosition.npcMission
+            //     );
+            // }
             
         }
     }
@@ -268,7 +255,7 @@ public class GameWorldManager : MonoBehaviour
                 Quaternion.Euler(chapter.targetLocation.direction),
                 missionParent.transform
             );
-            
+
         }
         
     }

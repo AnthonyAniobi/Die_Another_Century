@@ -5729,8 +5729,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7446038428517646962}
   - component: {fileID: 4690959136880510946}
-  - component: {fileID: 2469211915685754719}
   - component: {fileID: 3624003704729552893}
+  - component: {fileID: 3139778664236654657}
   - component: {fileID: 7926383704591453751}
   - component: {fileID: 5433981345535285428}
   - component: {fileID: 5846073368943191849}
@@ -5785,27 +5785,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2469211915685754719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9036735507186009628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0341a7166ba3746fab7c08e4b708bc6f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmerNPC
-  hat: {fileID: 6780606190427059153}
-  pitchfork: {fileID: 8907816550994220710}
-  canvas: {fileID: 2230180057397661536}
-  eyeTransform: {fileID: 2375970750770039605}
-  moveSpeed: 2
-  sprintSpeed: 5.335
-  npcMissionEnum: 0
-  isHatVisible: 0
-  isPitchforkVisible: 0
 --- !u!143 &3624003704729552893
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5831,6 +5810,23 @@ CharacterController:
   m_SkinWidth: 0.01
   m_MinMoveDistance: 0.0005
   m_Center: {x: 0, y: 0.85, z: 0}
+--- !u!114 &3139778664236654657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9036735507186009628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2765a5d9211c4b2db4412042778f3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RequestRescueCharacter
+  hat: {fileID: 6780606190427059153}
+  pitchfork: {fileID: 8907816550994220710}
+  canvas: {fileID: 2230180057397661536}
+  eyeTransform: {fileID: 924653021005900236}
+  npcType: 0
 --- !u!114 &7926383704591453751
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -38,4 +38,47 @@ static class NpcStateEnumExtensions
     {
         return state == NpcStateEnum.Started || state == NpcStateEnum.Lost;
     }
+    // change rescue type 
+    public static bool IsRescueType(this NpcTypeEnum npcType)
+    {
+        return 
+        npcType == NpcTypeEnum.Farmer || 
+        npcType == NpcTypeEnum.Villager || 
+        npcType == NpcTypeEnum.YoungVillager || 
+        npcType == NpcTypeEnum.Woman ||
+        npcType == NpcTypeEnum.Cow;
+    }
+
+    public static bool IsAnimalType(this NpcTypeEnum npcType)
+    {
+        return 
+        npcType == NpcTypeEnum.Cow || 
+        npcType == NpcTypeEnum.Chicken || 
+        npcType == NpcTypeEnum.Rabbit;
+    }
+
+    public static float MoveSpeed(this NpcTypeEnum npcType)
+    {
+        return 2f;
+    }
+    public static float RunSpeed(this NpcTypeEnum npcType)
+    {
+        return 5.335f;
+    }
+    public static float RotationSmoothTime(this NpcTypeEnum npcType)
+    {
+        return 0.12f;
+    }
+    public static float SpeedChangeRate(this NpcTypeEnum npcType)
+    {
+        return 10f;
+    }
+    public static AudioClip LandingAudioClip(this NpcTypeEnum npcType)
+    {
+        return GlobalDataManager.Instance.playerLandingClip;
+    }
+    public static AudioClip[] FootstepAudioClips(this NpcTypeEnum npcType)
+    {
+        return GlobalDataManager.Instance.playerFootstepClips;
+    }
 }
